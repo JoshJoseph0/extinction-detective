@@ -4,6 +4,10 @@
   import { goto } from "$app/navigation";
 
   async function logout() {
+    if (data.developmentPreview) {
+      await goto("/");
+      return;
+    }
     const { error } = await authClient.signOut();
 
     if (!error) {
@@ -16,14 +20,14 @@
 <main class="terminal">
   <h1>AFTERLIGHT SYSTEMS</h1>
 
-  <p>Authentication successful.</p>
+  <p>{data.developmentPreview ? "Development preview" : "Authentication successful."}</p>
 
   <h2>Welcome, {data.userNumber}.</h2>
 
   <p>Email: {data.email}</p>
 
-  <p>Session status: ACTIVE</p>
-  <button onclick={logout}> Sign Out </button>
+  <p>Session status: {data.developmentPreview ? "TEST PREVIEW" : "ACTIVE"}</p>
+  <button onclick={logout}>{data.developmentPreview ? "Return to login" : "Sign Out"}</button>
 </main>
 
 <style>

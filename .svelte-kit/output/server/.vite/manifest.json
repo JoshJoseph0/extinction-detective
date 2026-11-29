@@ -246,7 +246,7 @@
       "_server2.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.CIEO5rPy.css"
+      "_app/immutable/assets/_layout.B4I0HXNm.css"
     ],
     "assets": [
       "_app/immutable/assets/vt323-vietnamese-400-normal.D0VnvwZ9.woff2",
@@ -284,7 +284,7 @@
       "_auth-client.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.DMl0bqCK.css"
+      "_app/immutable/assets/_page.Bqxn86Pn.css"
     ]
   },
   "src/routes/api/register/+server.ts": {

@@ -1272,6 +1272,15 @@ function attributes(attrs, css_hash, classes, styles, flags = 0) {
 }
 /**
 * @param {any} value
+* @param {string | undefined} [hash]
+* @param {Record<string, boolean>} [directives]
+*/
+function attr_class(value, hash, directives) {
+	var result = to_class(value, hash, directives);
+	return result ? ` class="${escape_html(result, true)}"` : "";
+}
+/**
+* @param {any} value
 * @param {Record<string,any>|[Record<string,any>,Record<string,any>]} [directives]
 */
 function attr_style(value, directives) {
@@ -1304,6 +1313,6 @@ function derived(fn) {
 		return updated_value;
 	};
 }
-export { ssr_context as a, getContext as i, derived as n, attr as o, render as r, escape_html as s, attr_style as t };
+export { getContext as a, noop as c, render as i, escape_html as l, attr_style as n, ssr_context as o, derived as r, attr as s, attr_class as t };
 
 //# sourceMappingURL=server2.js.map

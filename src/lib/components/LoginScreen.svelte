@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import { dev } from "$app/env";
   import SystemHelp from "./startup/SystemHelp.svelte";
   import Access from "./startup/Access.svelte";
   import { authClient } from "../auth-client";
@@ -25,13 +26,25 @@
     errorMessage = "";
 
     try {
-      const { data, error } = await authClient.signIn.email({
+      const { error } = await authClient.signIn.email({
         email: username.trim().toLowerCase(),
         password: accessCode.trim(),
       });
 
       if (error) {
-        errorMessage = "Invalid email or access code";
+        if (error.code === "INVALID_EMAIL_OR_PASSWORD" || error.status === 401) {
+          errorMessage = "Invalid email or access code";
+        } else if (error.status === 404) {
+          errorMessage = dev
+            ? "Login is unavailable at this address. Open http://localhost:5173 and try again."
+            : "The login service is unavailable. Please try again later.";
+        } else if (error.code === "INVALID_ORIGIN") {
+          errorMessage = "This address is not configured for login. Open the app at its configured address and try again.";
+        } else if (error.status === 429) {
+          errorMessage = "Too many login attempts. Please wait a moment and try again.";
+        } else {
+          errorMessage = "Unable to complete login. Please try again later.";
+        }
         return;
       }
 
@@ -102,6 +115,13 @@
               <button type="button" onclick={openSystemHelp}>System Help</button
               >
               <button type="button" onclick={openAccess}>Get Access</button>
+              {#if dev}
+                <button
+                  type="button"
+                  onclick={() => goto("/terminal?preview=1")}
+                  disabled={loading}
+                >Test desktop (dev)</button>
+              {/if}
             </div>
           </form>
         </div>
