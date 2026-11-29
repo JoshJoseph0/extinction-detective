@@ -1,5 +1,5 @@
-import { n as db } from "../../../../chunks/mongodb.js";
 import { json } from "@sveltejs/kit";
+import { n as db } from "../../../../chunks/mongodb.js";
 // src/routes/api/test-db/+server.ts
 async function GET() {
 	try {

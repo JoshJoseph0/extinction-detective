@@ -2,10 +2,10 @@ import { redirect } from '@sveltejs/kit';
 import { dev } from '$app/env';
 import { auth } from '../../lib/server/auth';
 import type { PageServerLoad } from './$types';
-
 export const load: PageServerLoad = async ({ request, url }) => {
     if (dev && url.searchParams.get('preview') === '1') {
         return {
+            //test for loging in fast when checking code
             userNumber: 'Test Investigator',
             email: 'test@afterlight.invalid',
             developmentPreview: true

@@ -1,5 +1,5 @@
 import * as devalue from "devalue";
-import { clsx } from "clsx";
+import { clsx as clsx$1 } from "clsx";
 // node_modules/svelte/src/constants.js
 var UNINITIALIZED = Symbol("uninitialized");
 // node_modules/svelte/src/escaping.js
@@ -85,8 +85,8 @@ function attr(name, value, is_boolean = false) {
 * TODO Svelte 6 revisit this, and likely turn all falsy values into the empty string (what clsx also does)
 * @param  {any} value
 */
-function clsx$1(value) {
-	if (typeof value === "object") return clsx(value);
+function clsx(value) {
+	if (typeof value === "object") return clsx$1(value);
 	else return value ?? "";
 }
 var whitespace = [..." 	\n\r\f\xA0\v﻿"];
@@ -213,9 +213,6 @@ globalThis.document?.contentType;
 function lifecycle_outside_component(name) {
 	throw new Error(`https://svelte.dev/e/lifecycle_outside_component`);
 }
-// node_modules/svelte/src/internal/flags/index.js
-/** True if experimental.async=true */
-var async_mode_flag = false;
 // node_modules/svelte/src/internal/shared/context.js
 /**
 * @typedef {{ p: Context | null, c: Map<unknown, unknown> | null }} Context
@@ -303,15 +300,6 @@ function await_invalid() {
 	throw error;
 }
 /**
-* The `html` property of server render results has been deprecated. Use `body` instead.
-* @returns {never}
-*/
-function html_deprecated() {
-	const error = /* @__PURE__ */ new Error(`html_deprecated\nThe \`html\` property of server render results has been deprecated. Use \`body\` instead.\nhttps://svelte.dev/e/html_deprecated`);
-	error.name = "Svelte error";
-	throw error;
-}
-/**
 * `csp.nonce` was set while `csp.hash` was `true`. These options cannot be used simultaneously.
 * @returns {never}
 */
@@ -368,6 +356,7 @@ function push(fn) {
 function pop() {
 	ssr_context = ssr_context.p;
 }
+// node_modules/svelte/src/internal/server/warnings.js
 /**
 * A `hydratable` value with key `%key%` was created, but at least part of it was not used during the render.
 * 
@@ -511,7 +500,7 @@ var RenderResult = class {
 	* @param {(reason: unknown) => TResult2} onrejected
 	*/
 	then(onfulfilled, onrejected) {
-		if (!async_mode_flag) {
+		{
 			const result = this.#get();
 			const user_result = onfulfilled({
 				head: result.head,
@@ -521,13 +510,6 @@ var RenderResult = class {
 			});
 			return Promise.resolve(user_result);
 		}
-		this.#promise ??= this.#render_async().then((result) => {
-			Object.defineProperty(result, "html", { get: () => {
-				html_deprecated();
-			} });
-			return result;
-		});
-		return this.#promise.then((result) => onfulfilled(result), onrejected);
 	}
 };
 /**
@@ -1242,7 +1224,7 @@ function render(component, options = {}) {
 */
 function attributes(attrs, css_hash, classes, styles, flags = 0) {
 	if (styles) attrs.style = to_style(attrs.style, styles);
-	if (attrs.class) attrs.class = clsx$1(attrs.class);
+	if (attrs.class) attrs.class = clsx(attrs.class);
 	if (css_hash || classes) attrs.class = to_class(attrs.class, css_hash, classes);
 	let attr_str = "";
 	let name;

@@ -1,10 +1,9 @@
-import { A as remote_cookie_forbidden, B as remote_requested_context, D as remote_command_method, F as remote_query_live_no_value, H as remote_requested_invalid_query, I as remote_query_live_not_iterable, L as remote_query_prerender, N as remote_headers_forbidden, O as remote_command_readonly, P as remote_invalid_validator, R as remote_request_property, U as remote_requested_wrong_method, V as remote_requested_invalid_limit, W as server_api_unavailable, j as remote_cookie_path_relative, k as remote_command_render, z as remote_requested_async_validator } from "./chunks/server-errors.js";
-import { $ as create_remote_key, N as MUTATIVE_METHODS, R as handle_error_and_jsonify, Ut as app_dir, _t as normalize_issue, ct as parse, gt as group_formdata, ht as flatten_issues, lt as stringify, mt as deep_set, nt as stringify_remote_arg, pt as create_field_proxy, tt as parse_remote_arg, vt as parse_form_key, yt as split_path } from "./chunks/internal.js";
-import { n as noop } from "./chunks/functions.js";
-import { n as prerendering } from "./chunks/server.js";
+import { get_request_store, with_request_store } from "@sveltejs/kit/internal/server";
 import { error } from "@sveltejs/kit";
 import { HandledHttpError, ValidationError } from "@sveltejs/kit/internal";
-import { get_request_store, with_request_store } from "@sveltejs/kit/internal/server";
+import { A as remote_cookie_path_relative, B as remote_requested_invalid_query, D as remote_command_readonly, E as remote_command_method, F as remote_query_prerender, H as server_api_unavailable, I as remote_request_property, L as remote_requested_async_validator, M as remote_invalid_validator, N as remote_query_live_no_value, O as remote_command_render, P as remote_query_live_not_iterable, R as remote_requested_context, V as remote_requested_wrong_method, j as remote_headers_forbidden, k as remote_cookie_forbidden, n as noop, z as remote_requested_invalid_limit } from "./chunks/functions.js";
+import { Dt as app_dir, I as handle_error_and_jsonify, J as parse, U as parse_remote_arg, V as create_remote_key, W as stringify_remote_arg, Y as stringify, at as parse_form_key, et as create_field_proxy, it as normalize_issue, j as MUTATIVE_METHODS, nt as flatten_issues, ot as split_path, rt as group_formdata, tt as deep_set } from "./chunks/internal.js";
+import { n as prerendering } from "./chunks/server.js";
 // node_modules/@sveltejs/kit/src/runtime/app/server/remote/shared.js
 /** @import { RequestEvent } from '@sveltejs/kit' */
 /** @import { MaybePromise, RequestState, RemoteInternals, RequestStore, RemoteLiveQueryUserFunctionReturnType } from 'types' */
@@ -126,13 +125,24 @@ async function* run_remote_generator(event, state, allow_cookies, get_input, fn,
 	const input = await with_request_store(store, get_input);
 	const iterator = to_iterator(await with_request_store(store, () => fn(input)), name);
 	let done = false;
+	let next_store = store;
 	try {
 		while (true) {
-			const result = await with_request_store(store, () => iterator.next());
+			const result = await with_request_store(next_store, () => iterator.next());
 			if (result.done) {
 				done = true;
 				return result.value;
 			}
+			next_store = {
+				...store,
+				state: {
+					...store.state,
+					remote: {
+						...store.state.remote,
+						data: null
+					}
+				}
+			};
 			yield result.value;
 		}
 	} finally {
@@ -298,7 +308,7 @@ function command(validate_or_fn, maybe_fn) {
 * @template {StandardSchemaV1<RemoteFormInput, Record<string, any>>} Schema
 * @template Output
 * @overload
-* @param {true extends HasNonOptionalBoolean<StandardSchemaV1.InferInput<Schema>> ? 'Error: All booleans in form schemas must be optional (e.g. `v.optional(v.boolean(), false)`) because checkbox inputs do not send a false value when unchecked.' : Schema} validate
+* @param {true extends HasNonOptionalBoolean<StandardSchemaV1.InferInput<Schema>> ? 'Error: Boolean fields in form schemas that accept false must be optional (e.g. `v.optional(v.boolean(), false)`) because checkbox inputs do not send a false value when unchecked.' : Schema} validate
 * @param {(data: StandardSchemaV1.InferOutput<Schema>, issue: RemoteFormInvalidField<StandardSchemaV1.InferInput<Schema>>) => MaybePromise<Output>} fn
 * @returns {RemoteForm<StandardSchemaV1.InferInput<Schema>, Output>}
 * @since 2.27
@@ -1255,12 +1265,16 @@ function create_live_query_resource(__, payload, event, state, get_generator) {
 			return get_promise().then(onfulfilled, onrejected);
 		},
 		[Symbol.asyncIterator]() {
-			const key = create_remote_key(__.id, payload);
-			const cache = state.remote.live_iterators ??= /* @__PURE__ */ new Map();
-			let cached = cache.get(key);
+			const iterators = state.remote.live_iterators ??= /* @__PURE__ */ new Map();
+			let cache = iterators.get(__);
+			if (!cache) {
+				cache = /* @__PURE__ */ new Map();
+				iterators.set(__, cache);
+			}
+			let cached = cache.get(payload);
 			if (!cached) {
 				cached = create_shared_live_iterator(event.request.signal, get_generator);
-				cache.set(key, cached);
+				cache.set(payload, cached);
 			}
 			return cached.subscribe();
 		},
@@ -1522,7 +1536,7 @@ function requested(query, limit) {
 * @returns {[Array<T>, Array<T>]}
 */
 function split_limit(array, limit) {
-	if (limit === Infinity) return [array, []];
+	if (limit === 1e400) return [array, []];
 	if (!Number.isInteger(limit) || limit < 0) remote_requested_invalid_limit();
 	return [array.slice(0, limit), array.slice(limit)];
 }

@@ -1,55 +1,55 @@
-import { a as isDynamicBaseURLConfig, c as wildcardMatch, i as getProtocol, n as getHost, o as isRequestLike, r as getOrigin, s as resolveBaseURL, t as getBaseURL } from "./url.js";
-import { i as BETTER_AUTH_URL, n as db, r as BETTER_AUTH_SECRET, t as client } from "./mongodb.js";
+import { getAuthTables, sessionSchema, userSchema } from "@better-auth/core/db";
 import { createLogger, env, isDevelopment, isProduction, isTest, isWorkerd, logger, shouldPublishLog } from "@better-auth/core/env";
 import { APIError, BASE_ERROR_CODES, BetterAuthError } from "@better-auth/core/error";
+import { diffSchema, encodeDeterministicId, formatSchemaFinding, getAuthTablesWithResolvedIndexes, getDatabaseFieldIndexName, getDatabaseIndexStringLength, getPortableDatabaseIdentifierKey, invalidateSchemaChecks, redactSecondaryStorageErrors, runtimeSchemaCheckFor, schemaCheckFor } from "@better-auth/core/db/internal";
+import { createKyselyAdapter, getKyselyDatabaseType, getMssqlSchema, getPostgresSchema, introspectPostgresTables, toIntrospectedTables, toPhysicalSchema } from "@better-auth/kysely-adapter";
+import { initGetFieldName, initGetModelName } from "@better-auth/core/db/adapter";
+import { sql } from "kysely";
+import { a as isDynamicBaseURLConfig, c as wildcardMatch, i as getProtocol, n as getHost, o as isRequestLike, r as getOrigin, s as resolveBaseURL, t as getBaseURL } from "./url.js";
 import { appendQueryParams, normalizePathname } from "@better-auth/core/utils/url";
-import defu, { createDefu, defu as defu$1 } from "defu";
-import { createRandomStringGenerator } from "@better-auth/utils/random";
+import { HIDE_METADATA, createAuthEndpoint, createAuthMiddleware } from "@better-auth/core/api";
+import { deprecate } from "@better-auth/core/utils/deprecate";
+import { createRateLimitKey, findInvalidTrustedProxies, getIP } from "@better-auth/core/utils/ip";
+import * as z from "zod";
 import { hkdf } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { EncryptJWT, SignJWT, base64url, calculateJwkThumbprint, decodeProtectedHeader, jwtDecrypt, jwtVerify } from "jose";
-import { getAuthTables, sessionSchema, userSchema } from "@better-auth/core/db";
 import { filterOutputFields } from "@better-auth/core/utils/db";
 import { safeJSONParse } from "@better-auth/core/utils/json";
-import * as z from "zod";
 import { createRouter, kAPIErrorHeaderSymbol, serializeCookie, toResponse } from "better-call";
 import { base64Url } from "@better-auth/utils/base64";
 import { binary } from "@better-auth/utils/binary";
 import { createHMAC } from "@better-auth/utils/hmac";
-import { hashPassword, verifyPassword } from "@better-auth/utils/password";
-import "@better-auth/utils";
 import { createHash } from "@better-auth/utils/hash";
+import { getAuthStateVerificationIdentifier } from "@better-auth/core/utils/state";
+import { defineRequestState, getBetterAuthVersion, getCurrentAdapter, getCurrentAuthEndpointContext, hasRequestState, queueAfterTransactionHook, runWithAdapter, runWithEndpointContext, runWithRequestState, runWithTransaction, tryGetCurrentAuthEndpointContext } from "@better-auth/core/context";
+import { ATTR_CONTEXT, ATTR_DB_COLLECTION_NAME, ATTR_HOOK_TYPE, ATTR_HTTP_RESPONSE_STATUS_CODE, ATTR_HTTP_ROUTE, ATTR_OPERATION_ID, createWithSpan } from "@better-auth/core/instrumentation";
+import { generateId } from "@better-auth/core/utils/id";
+import defu, { createDefu, defu as defu$1 } from "defu";
+import { isLoopbackHost } from "@better-auth/core/utils/host";
+import "@better-auth/utils";
+import { isAPIError } from "@better-auth/core/utils/is-api-error";
 import { xchacha20poly1305 } from "@noble/ciphers/chacha.js";
 import { bytesToHex, hexToBytes, managedNonce, utf8ToBytes } from "@noble/ciphers/utils.js";
 import { bytesToHex as bytesToHex$1, utf8ToBytes as utf8ToBytes$1 } from "@noble/hashes/utils.js";
-import { getAuthStateVerificationIdentifier } from "@better-auth/core/utils/state";
-import { defineRequestState, getBetterAuthVersion, getCurrentAdapter, getCurrentAuthEndpointContext, hasRequestState, queueAfterTransactionHook, runWithAdapter, runWithEndpointContext, runWithRequestState, runWithTransaction, tryGetCurrentAuthEndpointContext } from "@better-auth/core/context";
-import { HIDE_METADATA, createAuthEndpoint, createAuthMiddleware } from "@better-auth/core/api";
-import { diffSchema, encodeDeterministicId, formatSchemaFinding, getAuthTablesWithResolvedIndexes, getDatabaseFieldIndexName, getDatabaseIndexStringLength, getPortableDatabaseIdentifierKey, invalidateSchemaChecks, runtimeSchemaCheckFor, schemaCheckFor } from "@better-auth/core/db/internal";
-import { createKyselyAdapter, getKyselyDatabaseType, getMssqlSchema, getPostgresSchema, introspectPostgresTables, toIntrospectedTables, toPhysicalSchema } from "@better-auth/kysely-adapter";
-import { initGetFieldName, initGetModelName } from "@better-auth/core/db/adapter";
-import { sql } from "kysely";
-import { isAPIError } from "@better-auth/core/utils/is-api-error";
-import { deprecate } from "@better-auth/core/utils/deprecate";
-import { createRateLimitKey, findInvalidTrustedProxies, getIP } from "@better-auth/core/utils/ip";
-import { ATTR_CONTEXT, ATTR_DB_COLLECTION_NAME, ATTR_HOOK_TYPE, ATTR_HTTP_RESPONSE_STATUS_CODE, ATTR_HTTP_ROUTE, ATTR_OPERATION_ID, createWithSpan } from "@better-auth/core/instrumentation";
-import { generateId } from "@better-auth/core/utils/id";
-import { isLoopbackHost } from "@better-auth/core/utils/host";
 import { JWTExpired } from "jose/errors";
 import { additionalAuthorizationParamsSchema, mergeScopes, parseStringBoolean, supportsIdTokenSignIn, verifyProviderIdToken } from "@better-auth/core/oauth2";
+import { createRandomStringGenerator } from "@better-auth/utils/random";
 import { SocialProviderListEnum, socialProviders } from "@better-auth/core/social-providers";
+import { hashPassword, verifyPassword as verifyPassword$2 } from "@better-auth/utils/password";
 import { createTelemetry } from "@better-auth/telemetry";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { i as BETTER_AUTH_URL, n as db, r as BETTER_AUTH_SECRET, t as client } from "./mongodb.js";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) __defProp(target, name, {
 		get: all[name],
 		enumerable: true
 	});
-	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-	return target;
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 // node_modules/better-auth/dist/crypto/random.mjs
 var generateRandomString = createRandomStringGenerator("a-z", "0-9", "A-Z", "-_");
@@ -190,8 +190,7 @@ async function symmetricDecodeJWT(token, secret, salt) {
 		const secrets = getAllSecrets(secret);
 		if (secrets.length <= 1) return null;
 		for (let i = 1; i < secrets.length; i++) try {
-			const s = secrets[i];
-			const encryptionSecret = deriveEncryptionSecret(s.value, salt);
+			const encryptionSecret = deriveEncryptionSecret(secrets[i].value, salt);
 			const { payload } = await jwtDecrypt(token, encryptionSecret, jwtDecryptOpts);
 			return payload;
 		} catch {
@@ -224,6 +223,9 @@ function parseUserOutput(options, user) {
 	const schema = getFields(options, "user", "output");
 	return filterOutputFields(user, schema);
 }
+function resolveDefaultValue(field) {
+	return typeof field.defaultValue === "function" ? field.defaultValue() : field.defaultValue;
+}
 /**
 * Builds a synthetic user object that matches the shape of a real user
 * returned from the database. This ensures enumeration protection works
@@ -241,9 +243,9 @@ function buildSyntheticUserOutput(options, data) {
 	const result = {};
 	for (const key in schema) {
 		const fieldAttr = schema[key];
-		if (fieldAttr.returned === false) continue;
+		if (!fieldAttr || fieldAttr.returned === false) continue;
 		if (key in data && data[key] !== void 0) result[key] = data[key];
-		else if (fieldAttr.defaultValue !== void 0) result[key] = typeof fieldAttr.defaultValue === "function" ? fieldAttr.defaultValue() : fieldAttr.defaultValue;
+		else if (fieldAttr.defaultValue !== void 0) result[key] = resolveDefaultValue(fieldAttr);
 		else if (!fieldAttr.required) result[key] = null;
 	}
 	if ("id" in data) result.id = data.id;
@@ -263,11 +265,13 @@ function parseInputData(data, schema) {
 	const fields = schema.fields;
 	const parsedData = Object.create(null);
 	for (const key in fields) {
+		const field = fields[key];
+		if (!field) continue;
 		if (key in data) {
-			if (fields[key].input === false) {
-				if (fields[key].defaultValue !== void 0) {
+			if (field.input === false) {
+				if (field.defaultValue !== void 0) {
 					if (action !== "update") {
-						parsedData[key] = fields[key].defaultValue;
+						parsedData[key] = resolveDefaultValue(field);
 						continue;
 					}
 				}
@@ -277,8 +281,8 @@ function parseInputData(data, schema) {
 				});
 				continue;
 			}
-			if (fields[key].validator?.input && data[key] !== void 0) {
-				const result = fields[key].validator.input["~standard"].validate(data[key]);
+			if (field.validator?.input && data[key] !== void 0) {
+				const result = field.validator.input["~standard"].validate(data[key]);
 				if (result instanceof Promise) throw APIError.from("INTERNAL_SERVER_ERROR", BASE_ERROR_CODES.ASYNC_VALIDATION_NOT_SUPPORTED);
 				if ("issues" in result && result.issues) throw APIError.from("BAD_REQUEST", {
 					...BASE_ERROR_CODES.VALIDATION_ERROR,
@@ -287,22 +291,18 @@ function parseInputData(data, schema) {
 				parsedData[key] = result.value;
 				continue;
 			}
-			if (fields[key].transform?.input && data[key] !== void 0) {
-				parsedData[key] = fields[key].transform?.input(data[key]);
+			if (field.transform?.input && data[key] !== void 0) {
+				parsedData[key] = field.transform?.input(data[key]);
 				continue;
 			}
 			parsedData[key] = data[key];
 			continue;
 		}
-		if (fields[key].defaultValue !== void 0 && action === "create") {
-			if (typeof fields[key].defaultValue === "function") {
-				parsedData[key] = fields[key].defaultValue();
-				continue;
-			}
-			parsedData[key] = fields[key].defaultValue;
+		if (field.defaultValue !== void 0 && action === "create") {
+			parsedData[key] = resolveDefaultValue(field);
 			continue;
 		}
-		if (fields[key].required && action === "create") throw APIError.from("BAD_REQUEST", {
+		if (field.required && action === "create") throw APIError.from("BAD_REQUEST", {
 			...BASE_ERROR_CODES.MISSING_FIELD,
 			message: `${key} is required`
 		});
@@ -336,7 +336,10 @@ function parseSessionInput(options, session, action) {
 function getSessionDefaultFields(options) {
 	const fields = getFields(options, "session", "input");
 	const defaults = {};
-	for (const key in fields) if (fields[key].defaultValue !== void 0) defaults[key] = typeof fields[key].defaultValue === "function" ? fields[key].defaultValue() : fields[key].defaultValue;
+	for (const key in fields) {
+		const field = fields[key];
+		if (field?.defaultValue !== void 0) defaults[key] = resolveDefaultValue(field);
+	}
 	return defaults;
 }
 // node_modules/better-auth/dist/utils/date.mjs
@@ -603,7 +606,7 @@ function readExistingChunks(cookieName, ctx) {
 */
 function chunkCookie(storeName, cookie, chunks, logger) {
 	const chunkSize = getMaxCookieValueSize(`${cookie.name}.99`, cookie.attributes);
-	const chunkCount = chunkSize > 0 ? Math.ceil(cookie.value.length / chunkSize) : Infinity;
+	const chunkCount = chunkSize > 0 ? Math.ceil(cookie.value.length / chunkSize) : 1e400;
 	if (chunkCount <= 1) {
 		chunks[cookie.name] = cookie.value;
 		return [cookie];
@@ -979,8 +982,8 @@ function deleteSessionCookie(ctx, skipDontRememberMe) {
 *   - Unsupported runtimes → `@noble/hashes scrypt` (pure JS fallback)
 */
 var hashPassword$1 = hashPassword;
-var verifyPassword$1$1 = async ({ hash, password }) => {
-	return verifyPassword(hash, password);
+var verifyPassword$1 = async ({ hash, password }) => {
+	return verifyPassword$2(hash, password);
 };
 // node_modules/better-auth/dist/crypto/index.mjs
 var ENVELOPE_PREFIX = "$ba$";
@@ -1339,8 +1342,7 @@ function buildSchema(config) {
 	const { indexesByTable, tables } = getAuthTablesWithResolvedIndexes(config);
 	const referenceKeys = /* @__PURE__ */ new Map();
 	const schema = {};
-	for (const key in tables) {
-		const table = tables[key];
+	for (const table of Object.values(tables)) {
 		const fields = table.fields;
 		const actualFields = {};
 		Object.entries(fields).forEach(([key, field]) => {
@@ -1369,7 +1371,7 @@ function buildSchema(config) {
 		}
 		schema[table.modelName] = {
 			fields: actualFields,
-			order: table.order || Infinity,
+			order: table.order || 1e400,
 			disableMigrations: table.disableMigrations
 		};
 	}
@@ -1823,9 +1825,9 @@ async function getMigrations(config, { throwOnUnsafe = true } = {}) {
 			const tableData = {
 				table: key,
 				fields: value.fields,
-				order: value.order || Infinity
+				order: value.order || 1e400
 			};
-			const insertIndex = toBeCreated.findIndex((t) => (t.order || Infinity) > tableData.order);
+			const insertIndex = toBeCreated.findIndex((t) => (t.order || 1e400) > tableData.order);
 			if (insertIndex === -1) {
 				if (tIndex === -1) toBeCreated.push(tableData);
 				else toBeCreated[tIndex].fields = {
@@ -1849,7 +1851,7 @@ async function getMigrations(config, { throwOnUnsafe = true } = {}) {
 		if (Object.keys(toBeAddedFields).length > 0) toBeAdded.push({
 			table: key,
 			fields: toBeAddedFields,
-			order: value.order || Infinity
+			order: value.order || 1e400
 		});
 	}
 	const migrations = [];
@@ -2766,12 +2768,19 @@ function getWithHooks(adapter, ctx) {
 				};
 			}
 		}
-		const customUpdated = customUpdateFn ? await customUpdateFn.fn(actualData) : null;
+		const customUpdated = customUpdateFn?.fn ? await customUpdateFn.fn(actualData) : null;
 		const updated = !customUpdateFn || customUpdateFn.executeMainFn ? await (await getCurrentAdapter(adapter)).update({
 			model,
 			update: actualData,
 			where
 		}) : customUpdated;
+		if (!updated) return updated;
+		let onUpdatedError;
+		if (customUpdateFn?.onUpdated) try {
+			await customUpdateFn.onUpdated(updated);
+		} catch (error) {
+			onUpdatedError = { error };
+		}
 		for (const { source, hooks } of hooksEntries) {
 			const toRun = hooks[model]?.update?.after;
 			if (toRun) await queueAfterTransactionHook(async () => {
@@ -2782,6 +2791,7 @@ function getWithHooks(adapter, ctx) {
 				}, () => toRun(updated, context));
 			});
 		}
+		if (onUpdatedError) throw onUpdatedError.error;
 		return updated;
 	}
 	async function updateManyWithHooks(data, where, model, customUpdateFn) {
@@ -3282,7 +3292,7 @@ var createInternalAdapter = (adapter, ctx) => {
 				expiresAt: dontRememberMe ? getDate(86400, "sec") : getDate(sessionExpiration, "sec"),
 				userId,
 				token: generateId(32),
-				createdAt: /* @__PURE__ */ new Date(),
+				createdAt: rest.createdAt ?? /* @__PURE__ */ new Date(),
 				updatedAt: /* @__PURE__ */ new Date(),
 				...defaultAdditionalFields,
 				...overrideAll ? rest : {}
@@ -3971,27 +3981,33 @@ var createInternalAdapter = (adapter, ctx) => {
 		},
 		updateVerificationByIdentifier: async (identifier, data) => {
 			const storedIdentifier = await processIdentifier(identifier, getStorageOption(identifier, options.verification?.storeIdentifier));
-			if (secondaryStorage) {
-				const cached = await secondaryStorage.get(`verification:${storedIdentifier}`);
-				if (cached) {
-					const parsed = safeJSONParse(cached);
-					if (parsed) {
-						const updated = {
-							...parsed,
-							...data
-						};
-						const expiresAt = updated.expiresAt ?? parsed.expiresAt;
-						const ttl = getTTLSeconds(expiresAt instanceof Date ? expiresAt : new Date(expiresAt));
-						if (ttl > 0) await secondaryStorage.set(`verification:${storedIdentifier}`, JSON.stringify(updated), ttl);
-						if (!options.verification?.storeInDatabase) return updated;
-					}
-				}
-			}
-			if (!secondaryStorage || options.verification?.storeInDatabase) return await updateWithHooks(data, [{
+			const cacheKey = `verification:${storedIdentifier}`;
+			const writeCache = async (update) => {
+				const cached = secondaryStorage ? await secondaryStorage.get(cacheKey) : null;
+				const parsed = cached ? safeJSONParse(cached) : null;
+				if (!secondaryStorage || !parsed) return null;
+				const updated = {
+					...parsed,
+					...update
+				};
+				const expiresAt = updated.expiresAt ?? parsed.expiresAt;
+				const ttl = getTTLSeconds(expiresAt instanceof Date ? expiresAt : new Date(expiresAt));
+				if (ttl > 0) await secondaryStorage.set(cacheKey, JSON.stringify(updated), ttl);
+				return updated;
+			};
+			if (secondaryStorage && !options.verification?.storeInDatabase) return updateWithHooks(data, [{
 				field: "identifier",
 				value: storedIdentifier
-			}], "verification", void 0);
-			return data;
+			}], "verification", { fn: writeCache });
+			return updateWithHooks(data, [{
+				field: "identifier",
+				value: storedIdentifier
+			}], "verification", secondaryStorage ? {
+				executeMainFn: true,
+				async onUpdated(updated) {
+					await writeCache(updated);
+				}
+			} : void 0);
 		},
 		refreshUserSessions
 	};
@@ -4034,6 +4050,8 @@ async function runPluginInit(context) {
 		source: "user",
 		hooks: options.databaseHooks
 	});
+	if (options.secondaryStorage) options.secondaryStorage = redactSecondaryStorageErrors(options.secondaryStorage);
+	if (context.secondaryStorage) context.secondaryStorage = redactSecondaryStorageErrors(context.secondaryStorage);
 	context.internalAdapter = createInternalAdapter(context.adapter, {
 		options,
 		logger: context.logger,
@@ -4212,8 +4230,7 @@ async function resolveOAuthAccountKey(provider, tokens, profile) {
 		tokens,
 		profile
 	};
-	const accountSubject = provider.accountSubject;
-	const resolvedSubject = await accountSubject(accountKeyContext);
+	const resolvedSubject = await (0, provider.accountSubject)(accountKeyContext);
 	const accountId = String(resolvedSubject);
 	if (typeof resolvedSubject === "number" && !Number.isFinite(resolvedSubject) || accountId.trim().length === 0 || accountId === "undefined" || accountId === "null") throw new BetterAuthError("OAUTH_ACCOUNT_SUBJECT_INVALID");
 	return {
@@ -6724,11 +6741,11 @@ var deleteUser = createAuthEndpoint("/delete-user", {
 	}
 	if (ctx.context.options.user.deleteUser?.sendDeleteAccountVerification) {
 		const token = generateRandomString(32, "0-9", "a-z");
-		await ctx.context.internalAdapter.createVerificationValue({
+		if (!await ctx.context.internalAdapter.createVerificationValue({
 			value: session.user.id,
 			identifier: `delete-account-${token}`,
 			expiresAt: new Date(Date.now() + (ctx.context.options.user.deleteUser?.deleteTokenExpiresIn || 86400) * 1e3)
-		});
+		})) throw APIError.from("INTERNAL_SERVER_ERROR", BASE_ERROR_CODES.FAILED_TO_CREATE_VERIFICATION);
 		const url = `${ctx.context.baseURL}/delete-user/callback?token=${token}&callbackURL=${encodeURIComponent(ctx.body.callbackURL || "/")}`;
 		await ctx.context.runInBackgroundOrAwait(ctx.context.options.user.deleteUser.sendDeleteAccountVerification({
 			user: session.user,
@@ -7389,11 +7406,17 @@ var requestPasswordReset = createAuthEndpoint("/request-password-reset", {
 	}
 	const expiresAt = getDate(ctx.context.options.emailAndPassword.resetPasswordTokenExpiresIn || 3600, "sec");
 	const verificationToken = generateId(24);
-	await ctx.context.internalAdapter.createVerificationValue({
+	if (!await ctx.context.internalAdapter.createVerificationValue({
 		value: user.user.id,
 		identifier: `reset-password:${verificationToken}`,
 		expiresAt
-	});
+	})) {
+		ctx.context.logger.warn("Reset Password: a verification hook vetoed the reset token");
+		return ctx.json({
+			status: true,
+			message: "If this email exists in our system, check your email for the reset link"
+		});
+	}
 	const callbackURL = redirectTo ? encodeURIComponent(redirectTo) : "";
 	const url = `${ctx.context.baseURL}/reset-password/${verificationToken}?callbackURL=${callbackURL}`;
 	await ctx.context.runInBackgroundOrAwait(ctx.context.options.emailAndPassword.sendResetPassword({
@@ -7480,7 +7503,7 @@ var resetPassword = createAuthEndpoint("/reset-password", {
 	if (ctx.context.options.emailAndPassword?.onPasswordReset) await ctx.context.options.emailAndPassword.onPasswordReset({ user }, ctx.request);
 	return ctx.json({ status: true });
 });
-var verifyPassword$1 = createAuthEndpoint("/verify-password", {
+var verifyPassword = createAuthEndpoint("/verify-password", {
 	method: "POST",
 	body: z.object({ 
 	/**
@@ -7504,10 +7527,9 @@ password: z.string().meta({ description: "The password to verify" }) }),
 	use: [sensitiveSessionMiddleware]
 }, async (ctx) => {
 	const { password } = ctx.body;
-	const session = ctx.context.session;
 	if (!await validatePassword(ctx, {
 		password,
-		userId: session.user.id
+		userId: ctx.context.session.user.id
 	})) throw APIError.from("BAD_REQUEST", BASE_ERROR_CODES.INVALID_PASSWORD);
 	return ctx.json({ status: true });
 });
@@ -8701,7 +8723,7 @@ function getEndpoints(ctx, options) {
 			signUpEmail: signUpEmail(),
 			signInEmail: signInEmail(),
 			resetPassword,
-			verifyPassword: verifyPassword$1,
+			verifyPassword,
 			verifyEmail,
 			sendVerificationEmail,
 			changeEmail,
@@ -8918,7 +8940,8 @@ Most of the features of Better Auth will not work correctly.`);
 		secret,
 		baseURL: isDynamicConfig ? options.baseURL : baseURL ? new URL(baseURL).origin : "",
 		basePath: options.basePath || "/api/auth",
-		plugins: plugins.concat(internalPlugins)
+		plugins: plugins.concat(internalPlugins),
+		secondaryStorage: options.secondaryStorage && redactSecondaryStorageErrors(options.secondaryStorage)
 	};
 	checkEndpointConflicts(options, logger);
 	const trustedProxies = options.advanced?.ipAddress?.trustedProxies;
@@ -9014,7 +9037,7 @@ Most of the features of Better Auth will not work correctly.`);
 		secondaryStorage: options.secondaryStorage,
 		password: {
 			hash: options.emailAndPassword?.password?.hash || hashPassword$1,
-			verify: options.emailAndPassword?.password?.verify || verifyPassword$1$1,
+			verify: options.emailAndPassword?.password?.verify || verifyPassword$1,
 			config: {
 				minPasswordLength: options.emailAndPassword?.minPasswordLength || 8,
 				maxPasswordLength: options.emailAndPassword?.maxPasswordLength || 128

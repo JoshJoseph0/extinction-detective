@@ -1,13 +1,12 @@
-import { n as noop, r as once } from "./functions.js";
-import { A as BODY_DEPENDENT_METHODS, At as invalid_export, Bt as text_encoder, C as has_prerendered_path, Ct as decode_pathname, D as serialize_uses, Dt as relative_pathname, E as redirect_response, Et as normalize_path, F as REROUTED_URL_HEADER, Ft as has_resolution_suffix, It as strip_data_suffix, L as default_handle_error, Lt as strip_resolution_suffix, M as IN_WEBCONTAINER, Mt as add_data_suffix, Nt as add_resolution_suffix, O as throw_devalue_error, Ot as resolve, P as PAGE_METHODS, Pt as has_data_suffix, Q as TRAILING_SLASH_PARAM, R as handle_error_and_jsonify, Rt as base64_encode, S as get_node_type, T as method_not_allowed, Tt as make_trackable, Ut as app_dir, Wt as assets, X as normalize_error, Y as get_status, Z as INVALIDATED_PARAM, _ as handle_action_request, a as set_hooks, at as encoders, b as uneval_action_response, bt as get_hooks, d as get_remote_action, dt as is_form_content_type, et as fetch_cache_url, f as get_remote_id, ft as negotiate, g as handle_action_json_request, h as action_json_redirect, i as read_implementation, j as ENDPOINT_METHODS, jt as invalid_export_location, k as with_version_header, kt as find_route, m as handle_remote_form_post, n as hooks, ot as has_custom_transporters, p as handle_remote_call, r as manifest, st as init_transport, u as collect_remote_data, ut as uneval, v as is_action_json_request, w as is_prerendering, wt as disable_search, xt as options, y as is_action_request, zt as stream_text } from "./internal.js";
-import { C as prerender_endpoint_methods, E as prerender_template_nonce, G as set_headers_after_response, K as set_headers_cookie, S as prerender_actions, T as prerender_nonce, X as capture_error, _ as load_fetch_cors, b as load_promise_not_serializable, c as client_address_unsupported, d as cookies_set_after_response, f as csp_report_only_missing_report, g as header_already_set, p as endpoint_invalid_response, u as cookies_serialize_before_route, w as prerender_endpoint_not_prerenderable, x as load_response_header_not_serialized } from "./server-errors.js";
-import { i as set_env, n as explicit_public_env, r as rendered_env } from "./config.js";
-import { i as render, l as escape_html$1, r as derived } from "./server2.js";
-import { t as afterNavigate } from "./navigation.js";
+import { C as prerender_endpoint_not_prerenderable, K as capture_error, S as prerender_endpoint_methods, T as prerender_template_nonce, U as set_headers_after_response, W as set_headers_cookie, b as load_response_header_not_serialized, d as cookies_set_after_response, f as csp_report_only_missing_report, g as load_fetch_cors, h as header_already_set, l as client_address_unsupported, n as noop, p as endpoint_invalid_response, r as once, u as cookies_serialize_before_route, w as prerender_nonce, x as prerender_actions, y as load_promise_not_serializable } from "./functions.js";
+import { $ as negotiate, A as IN_WEBCONTAINER, B as TRAILING_SLASH_PARAM, C as method_not_allowed, Ct as strip_resolution_suffix, D as with_version_header, Dt as app_dir, E as throw_devalue_error, Et as text_encoder, F as default_handle_error, G as encoders, H as fetch_cache_url, I as handle_error_and_jsonify, K as has_custom_transporters, L as get_status, M as PAGE_METHODS, N as REROUTED_URL_HEADER, O as BODY_DEPENDENT_METHODS, Ot as assets, Q as matches_content_type, R as normalize_error, S as is_prerendering, St as strip_data_suffix, T as serialize_uses, Tt as stream_text, X as uneval, Z as is_form_content_type, _ as is_action_json_request, _t as invalid_export_location, a as set_hooks, b as get_node_type, bt as has_data_suffix, ct as options, d as get_remote_id, dt as make_trackable, f as handle_remote_call, ft as normalize_path, g as handle_action_request, gt as invalid_export, h as handle_action_json_request, ht as find_route, i as read_implementation, k as ENDPOINT_METHODS, l as collect_remote_data, lt as decode_pathname, m as action_json_redirect, mt as resolve, n as hooks, p as handle_remote_form_post, pt as relative_pathname, q as init_transport, r as manifest, st as get_hooks, u as get_remote_action, ut as disable_search, v as is_action_request, vt as add_data_suffix, w as redirect_response, wt as base64_encode, x as has_prerendered_path, xt as has_resolution_suffix, y as uneval_action_response, yt as add_resolution_suffix, z as INVALIDATED_PARAM } from "./internal.js";
 import { isRedirect, text } from "@sveltejs/kit";
 import { Redirect, SvelteKitError } from "@sveltejs/kit/internal";
 import { merge_tracing, otel, record_span, with_request_store } from "@sveltejs/kit/internal/server";
 import * as devalue from "devalue";
+import { i as set_env, n as explicit_public_env, r as rendered_env } from "./config.js";
+import { i as render, l as escape_html$1, r as derived } from "./server2.js";
+import { t as afterNavigate } from "./navigation.js";
 import { parseCookie, parseSetCookie, stringifySetCookie } from "cookie";
 // node_modules/@sveltejs/kit/src/runtime/server/endpoint.js
 /**
@@ -214,7 +213,7 @@ function server_data_serializer(event, state) {
 	let promise_id = 1;
 	let max_nodes = -1;
 	const iterator = create_async_iterator();
-	const global = "__sveltekit_vhb577";
+	const global = "__sveltekit_1vzkey8";
 	/** @param {number} index */
 	function get_replacer(index) {
 		/** @param {any} thing */
@@ -1162,13 +1161,13 @@ function hash_bytes(bytes) {
 		case 2: k ^= bytes[rest + 1] << 8;
 		case 1:
 			k ^= bytes[rest];
-			k = Math.imul(k, 3432918353);
+			k = Math.imul(k, 0xcc9e2d51);
 			k = k << 15 | k >>> 17;
 			hash ^= Math.imul(k, 461845907);
 	}
 	hash ^= length;
-	hash = Math.imul(hash ^ hash >>> 16, 2246822507);
-	hash = Math.imul(hash ^ hash >>> 13, 3266489909);
+	hash = Math.imul(hash ^ hash >>> 16, 0x85ebca6b);
+	hash = Math.imul(hash ^ hash >>> 13, 0xc2b2ae35);
 	hash ^= hash >>> 16;
 	return (hash >>> 0).toString(36);
 }
@@ -1177,11 +1176,11 @@ function hash_bytes(bytes) {
 * @param {number} word
 */
 function mix(hash, word) {
-	word = Math.imul(word, 3432918353);
+	word = Math.imul(word, 0xcc9e2d51);
 	word = word << 15 | word >>> 17;
 	hash ^= Math.imul(word, 461845907);
 	hash = hash << 13 | hash >>> 19;
-	return Math.imul(hash, 5) + 3864292196 | 0;
+	return Math.imul(hash, 5) + 0xe6546b64 | 0;
 }
 // node_modules/@sveltejs/kit/src/runtime/components/root.svelte
 function Root($$renderer, $$props) {
@@ -1317,6 +1316,9 @@ var RenderNode = class {
 		this.error = error;
 	}
 };
+// node_modules/@sveltejs/kit/src/runtime/server/page/render.js
+/** @import { Component } from 'svelte'; */
+/** @import { SyncRenderOutput } from 'svelte/server' */
 /**
 * Creates the HTML response.
 * @param {{
@@ -1484,7 +1486,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			"crossorigin"
 		]);
 	}
-	const global = "__sveltekit_vhb577";
+	const global = "__sveltekit_1vzkey8";
 	const { data, chunks } = data_serializer.get_data(csp);
 	if (page_config.ssr && page_config.csr) body += `\n\t\t\t${fetched.map((item) => serialize_data(item, resolve_opts.filterSerializedResponseHeaders, is_prerendering(state))).join("\n			")}`;
 	if (page_config.csr && client) {
@@ -1508,7 +1510,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			}
 		}
 		const blocks = [];
-		const properties = [`base: ${base_expression}`, `version: ${s("1795791982044")}`];
+		const properties = [`base: ${base_expression}`, `version: ${s("1795959172358")}`];
 		if (assets) properties.push(`assets: ${s(assets)}`);
 		if (client.uses_env_dynamic_public) properties.push(`env: ${load_env_eagerly ? "null" : devalue.uneval(rendered_env)}`);
 		if (chunks) {
@@ -2181,6 +2183,15 @@ var mutating_form_methods = /* @__PURE__ */ new Set([
 	"DELETE"
 ]);
 /**
+* Returns `true` if a browser could send a cross-site request with this content type
+* without a CORS preflight, meaning its origin must be checked
+* @param {Request} request
+*/
+function can_skip_preflight(request) {
+	const content_type = request.headers.get("content-type");
+	return !content_type || is_form_content_type(request) || matches_content_type(content_type, "text/ping");
+}
+/**
 * The origin SvelteKit treats as "self" when validating the `Origin` header on
 * cross-site requests.
 *
@@ -2212,7 +2223,7 @@ function get_self_origin(paths_origin, url_origin) {
 * @returns {boolean}
 */
 function is_csrf_forbidden({ request, request_origin, self_origin, trusted_origins }) {
-	return (!request.headers.get("content-type") || is_form_content_type(request)) && mutating_form_methods.has(request.method) && request_origin !== self_origin && (!request_origin || !trusted_origins.includes(request_origin));
+	return can_skip_preflight(request) && mutating_form_methods.has(request.method) && request_origin !== self_origin && (!request_origin || !trusted_origins.includes(request_origin));
 }
 /**
 * Determines whether a remote-function request should be rejected as cross-site.
@@ -2333,6 +2344,7 @@ function redirect_json_response(redirect) {
 		location: redirect.location
 	});
 }
+// node_modules/@sveltejs/kit/src/runtime/server/cookie.js
 /**
 * Generates a unique key for a cookie based on its domain, path, and name in
 * the format: `<domain>/<path>?<name>`.
@@ -2895,6 +2907,8 @@ async function internal_respond(request, state) {
 	let trailing_slash = "never";
 	/** @type {PageNodes | undefined} */
 	let page_nodes;
+	/** @type {import('types').SSRRoute | null} */
+	let route = null;
 	/** @type {string} */
 	let decoded_pathname;
 	try {
@@ -2927,8 +2941,6 @@ async function internal_respond(request, state) {
 			return await handle_fatal_error(event, state, error);
 		}
 	}
-	/** @type {import('types').SSRRoute | null} */
-	let route = null;
 	if (is_route_resolution_request) {
 		if (is_route_id_resolution_request) return resolve_route_by_id(extract_route_id(resolved_path), new URL(request.url));
 		return resolve_route(resolved_path, new URL(request.url));
@@ -3031,9 +3043,19 @@ async function internal_respond(request, state) {
 							attributes: { "http.route": event.route.id || "unknown" },
 							fn: (resolve_span) => {
 								return with_request_store(null, () => resolve(merge_tracing(event, resolve_span), page_nodes, opts).then((response) => {
+									const negotiated = (request.method === "GET" || request.method === "HEAD") && !remote_id && !!route?.page && !!route.endpoint;
+									if (negotiated) response = new Response(response.body, {
+										status: response.status,
+										statusText: response.statusText,
+										headers: new Headers(response.headers)
+									});
 									for (const key in headers) {
 										const value = headers[key];
 										response.headers.set(key, value);
+									}
+									if (negotiated) {
+										const vary = response.headers.get("vary")?.split(",").map((v) => v.trim().toLowerCase());
+										if (!(vary?.includes("accept") || vary?.includes("*"))) response.headers.append("Vary", "Accept");
 									}
 									add_cookies_to_headers(response.headers, new_cookies.values());
 									if (state.prerendering && event.route.id !== null) response.headers.set("x-sveltekit-routeid", encodeURI(event.route.id));
@@ -3146,17 +3168,6 @@ async function internal_respond(request, state) {
 						}
 					} else throw new Error("Route is neither page nor endpoint. This should never happen");
 				}
-				if ((request.method === "GET" || request.method === "HEAD") && route.page && route.endpoint) {
-					const vary = response.headers.get("vary")?.split(",")?.map((v) => v.trim().toLowerCase());
-					if (!(vary?.includes("accept") || vary?.includes("*"))) {
-						response = new Response(response.body, {
-							status: response.status,
-							statusText: response.statusText,
-							headers: new Headers(response.headers)
-						});
-						response.headers.append("Vary", "Accept");
-					}
-				}
 				return response;
 			}
 			if (state.error && event.isSubRequest) {
@@ -3265,8 +3276,11 @@ async function init() {
 */
 async function respond_to(request, options) {
 	const request_state = create_request_state(options);
-	const response = await respond$1(request, request_state);
-	if (request_state.rerouted_url) response.headers.set(REROUTED_URL_HEADER, request_state.rerouted_url);
+	let response = await respond$1(request, request_state);
+	if (request_state.rerouted_url) {
+		response = new Response(response.body, response);
+		response.headers.set(REROUTED_URL_HEADER, request_state.rerouted_url);
+	}
 	if (request.method === "HEAD" && response.body !== null) {
 		response.body.cancel().catch(noop);
 		return new Response(null, response);

@@ -1,5 +1,4 @@
 import { t as building } from "../chunks/server.js";
-import "@better-auth/core/api";
 // node_modules/better-auth/dist/integrations/svelte-kit.mjs
 var svelteKitHandler = async ({ auth, event, resolve, building }) => {
 	if (building) return resolve(event);

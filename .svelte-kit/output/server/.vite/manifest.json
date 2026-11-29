@@ -32,10 +32,7 @@
   },
   "_functions.js": {
     "file": "chunks/functions.js",
-    "name": "functions",
-    "imports": [
-      "_server-errors.js"
-    ]
+    "name": "functions"
   },
   "_index-server.js": {
     "file": "chunks/index-server.js",
@@ -48,7 +45,6 @@
     "file": "chunks/internal.js",
     "name": "internal",
     "imports": [
-      "_server-errors.js",
       "_functions.js"
     ],
     "dynamicImports": [
@@ -68,10 +64,6 @@
     "imports": [
       "_functions.js"
     ]
-  },
-  "_server-errors.js": {
-    "file": "chunks/server-errors.js",
-    "name": "server-errors"
   },
   "_server.js": {
     "file": "chunks/server.js",
@@ -175,9 +167,8 @@
     "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
     "isEntry": true,
     "imports": [
-      "_server-errors.js",
-      "_internal.js",
       "_functions.js",
+      "_internal.js",
       "_server.js"
     ]
   },
@@ -188,8 +179,7 @@
     "isEntry": true,
     "imports": [
       "_server2.js",
-      "_index-server.js",
-      "_server-errors.js"
+      "_index-server.js"
     ]
   },
   "node_modules/@sveltejs/kit/src/runtime/server/index.js": {
@@ -213,7 +203,6 @@
     "imports": [
       "_functions.js",
       "_internal.js",
-      "_server-errors.js",
       "_config.js",
       "_server2.js",
       "_navigation.js"

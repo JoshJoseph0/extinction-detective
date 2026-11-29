@@ -1,5 +1,5 @@
-import { t as auth } from "../../../chunks/auth.js";
 import { redirect } from "@sveltejs/kit";
+import { t as auth } from "../../../chunks/auth.js";
 // src/routes/terminal/+page.server.ts
 var load = async ({ request, url }) => {
 	const session = await auth.api.getSession({ headers: request.headers });
