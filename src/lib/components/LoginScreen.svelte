@@ -3,6 +3,7 @@
   import { dev } from "$app/env";
   import SystemHelp from "./startup/SystemHelp.svelte";
   import Access from "./startup/Access.svelte";
+  import BootAnimation from "../animations/BootAnimation.svelte";
   import { authClient } from "../auth-client";
   import AfterlightAnimation from "./AfterlightAnimation.svelte";
   let username = $state("");
@@ -63,26 +64,21 @@
     showAccess = true;
   }
 </script>
+<div id = "welcome">
+<h1>WELCOME</h1>
+</div>
 
-<div class="desktop">
-  <div class="login-static" aria-hidden="true">
-    <span></span><span></span><span></span>
-  </div>
+<div>
+  <BootAnimation />
   {#if showSystemHelp}
     <SystemHelp onBack={() => (showSystemHelp = false)} />
   {:else if showAccess}
     <Access onBack={() => (showAccess = false)} />
   {:else}
-    <div class="window">
-      <div class="title-bar">Afterlight System Login</div>
 
-      <div class="window-main">
-        <div class="content">
-          <h2>Welcome, Investigator.</h2>
-          <p>Please identify yourself.</p>
 
           <form onsubmit={login}>
-            <label for="username">Enter Afterlight Email:</label>
+
             <input
               id="username"
               bind:value={username}
@@ -95,7 +91,6 @@
               required
             />
 
-            <label for="access-code">Access Code:</label>
             <input
               id="access-code"
               bind:value={accessCode}
@@ -124,7 +119,7 @@
               {/if}
             </div>
           </form>
-        </div>
+     
         <div class="brand-panel">
           <div class="login-mascot">
             <AfterlightAnimation
@@ -134,13 +129,13 @@
             />
           </div>
         </div>
-      </div>
+     
 
       <div class="status">
         <h3>System Status: ONLINE</h3>
         <h3>Research Net : CONNECTED</h3>
       </div>
-    </div>
+  
   {/if}
 </div>
 
@@ -154,58 +149,6 @@
     place-items: center;
     padding: clamp(16px, 4vw, 48px);
     color: #111318;
-  }
-
-  .login-static {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .login-static span {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    opacity: 0.16;
-    background: linear-gradient(
-      to right,
-      transparent,
-      #83c9a5 25%,
-      #c3e3cf 55%,
-      transparent
-    );
-    animation: static-drift 12s linear infinite;
-  }
-
-  .login-static span::after {
-    content: "";
-    position: absolute;
-    inset: -5px 0;
-    background: url("/images/tv-static.svg") repeat;
-    opacity: 0.3;
-  }
-
-  .login-static span:nth-child(2) {
-    animation-delay: -4s;
-    opacity: 0.09;
-  }
-
-  .login-static span:nth-child(3) {
-    animation-delay: -8s;
-    opacity: 0.12;
-  }
-
-  @keyframes static-drift {
-    from { transform: translateY(-10vh); }
-    to { transform: translateY(110vh); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .login-static { display: none; }
   }
 
   .window {

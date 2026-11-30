@@ -154,7 +154,6 @@
 </script>
 
 <div class="boot-shell" class:entering={stage === "entering"}>
-  <div class="crt-background" bind:this={crtBackground} aria-hidden="true"></div>
   <div class="boot-content" bind:this={bootContent}>
 {#if stage === "off"}
   <div class="power-screen">
