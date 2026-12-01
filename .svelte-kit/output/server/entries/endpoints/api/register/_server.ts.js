@@ -1,5 +1,5 @@
 import { json } from "@sveltejs/kit";
-import { n as db } from "../../../../chunks/mongodb.js";
+import { n as db } from "../../../../chunks/mongo-client.js";
 import { randomBytes } from "node:crypto";
 // src/routes/api/register/+server.ts
 var POST = async ({ request }) => {

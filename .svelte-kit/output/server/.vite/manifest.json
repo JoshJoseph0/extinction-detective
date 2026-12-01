@@ -8,6 +8,23 @@
       "_config.js"
     ]
   },
+  "_LoginScreen.DqAIAWbX.css": {
+    "file": "_app/immutable/assets/LoginScreen.DqAIAWbX.css",
+    "src": "_LoginScreen.DqAIAWbX.css"
+  },
+  "_LoginScreen.js": {
+    "file": "chunks/LoginScreen.js",
+    "name": "LoginScreen",
+    "imports": [
+      "_server2.js",
+      "_navigation.js",
+      "_auth-client.js",
+      "_index-server.js"
+    ],
+    "css": [
+      "_app/immutable/assets/LoginScreen.DqAIAWbX.css"
+    ]
+  },
   "_auth-client.js": {
     "file": "chunks/auth-client.js",
     "name": "auth-client",
@@ -20,7 +37,7 @@
     "name": "auth",
     "imports": [
       "_url.js",
-      "_mongodb.js"
+      "_mongo-client.js"
     ],
     "dynamicImports": [
       "node_modules/better-auth/dist/adapters/kysely-adapter/index.mjs"
@@ -51,9 +68,9 @@
       "src/hooks.server.ts"
     ]
   },
-  "_mongodb.js": {
-    "file": "chunks/mongodb.js",
-    "name": "mongodb",
+  "_mongo-client.js": {
+    "file": "chunks/mongo-client.js",
+    "name": "mongo-client",
     "imports": [
       "_config.js"
     ]
@@ -235,7 +252,7 @@
       "_server2.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.B4I0HXNm.css"
+      "_app/immutable/assets/_layout.DB8_lR7p.css"
     ],
     "assets": [
       "_app/immutable/assets/vt323-vietnamese-400-normal.D0VnvwZ9.woff2",
@@ -269,11 +286,10 @@
     "imports": [
       "_server2.js",
       "_index-server.js",
-      "_navigation.js",
-      "_auth-client.js"
+      "_LoginScreen.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.Bqxn86Pn.css"
+      "_app/immutable/assets/_page.BaSrLWQD.css"
     ]
   },
   "src/routes/api/register/+server.ts": {
@@ -282,7 +298,7 @@
     "src": "src/routes/api/register/+server.ts",
     "isEntry": true,
     "imports": [
-      "_mongodb.js"
+      "_mongo-client.js"
     ],
     "dynamicImports": [
       "_auth.js"
@@ -294,22 +310,22 @@
     "src": "src/routes/api/test-db/+server.ts",
     "isEntry": true,
     "imports": [
-      "_mongodb.js"
+      "_mongo-client.js"
     ]
   },
-  "src/routes/terminal/+page.server.ts": {
-    "file": "entries/pages/terminal/_page.server.ts.js",
-    "name": "entries/pages/terminal/_page.server.ts",
-    "src": "src/routes/terminal/+page.server.ts",
+  "src/routes/desktop/+page.server.ts": {
+    "file": "entries/pages/desktop/_page.server.ts.js",
+    "name": "entries/pages/desktop/_page.server.ts",
+    "src": "src/routes/desktop/+page.server.ts",
     "isEntry": true,
     "imports": [
       "_auth.js"
     ]
   },
-  "src/routes/terminal/+page.svelte": {
-    "file": "entries/pages/terminal/_page.svelte.js",
-    "name": "entries/pages/terminal/_page.svelte",
-    "src": "src/routes/terminal/+page.svelte",
+  "src/routes/desktop/+page.svelte": {
+    "file": "entries/pages/desktop/_page.svelte.js",
+    "name": "entries/pages/desktop/_page.svelte",
+    "src": "src/routes/desktop/+page.svelte",
     "isEntry": true,
     "imports": [
       "_server2.js",
@@ -317,7 +333,23 @@
       "_navigation.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.DA1EEZRp.css"
+      "_app/immutable/assets/_page.B0dLHSjV.css"
     ]
+  },
+  "src/routes/login/+page.svelte": {
+    "file": "entries/pages/login/_page.svelte.js",
+    "name": "entries/pages/login/_page.svelte",
+    "src": "src/routes/login/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js",
+      "_LoginScreen.js"
+    ]
+  },
+  "src/routes/terminal/+page.server.ts": {
+    "file": "entries/pages/terminal/_page.server.ts.js",
+    "name": "entries/pages/terminal/_page.server.ts",
+    "src": "src/routes/terminal/+page.server.ts",
+    "isEntry": true
   }
 }

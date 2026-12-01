@@ -56,3 +56,21 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
+## Project structure
+
+- `src/routes` contains the SvelteKit entry points. `/` runs the boot sequence,
+  `/login` opens sign-in directly, and `/desktop` loads the desktop after
+  authentication. `/terminal` redirects to `/desktop` and preserves query
+  parameters. HTTP endpoints live under `src/routes/api`.
+- `src/lib/applications` groups UI by feature, including sign-in, the desktop,
+  planet scanning, archives, evidence, communications, and ethics.
+- `src/lib/design-system` contains shared CSS tokens and UI primitives.
+  `src/lib/animation` contains boot, sign-in, and mascot motion.
+- `src/lib/assets` is for source assets imported by components. Public assets
+  already used by URL live in `static/images`, `static/animations`, and
+  `static/audio`. Use `static/fonts` and `static/models` for new
+  URL-addressable fonts and models.
+- `src/lib/server` contains server-only code, including authentication and the
+  MongoDB connection in `database`. The `ai`, `world-generation`, and
+  terminal application directories are ready for future implementation.

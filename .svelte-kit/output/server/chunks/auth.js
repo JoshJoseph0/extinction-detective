@@ -39,7 +39,7 @@ import { SocialProviderListEnum, socialProviders } from "@better-auth/core/socia
 import { hashPassword, verifyPassword as verifyPassword$2 } from "@better-auth/utils/password";
 import { createTelemetry } from "@better-auth/telemetry";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
-import { i as BETTER_AUTH_URL, n as db, r as BETTER_AUTH_SECRET, t as client } from "./mongodb.js";
+import { i as BETTER_AUTH_URL, n as db, r as BETTER_AUTH_SECRET, t as client } from "./mongo-client.js";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {

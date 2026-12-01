@@ -1253,6 +1253,13 @@ function attributes(attrs, css_hash, classes, styles, flags = 0) {
 	return attr_str;
 }
 /**
+* @param {unknown} value
+* @returns {string}
+*/
+function stringify(value) {
+	return typeof value === "string" ? value : value == null ? "" : value + "";
+}
+/**
 * @param {any} value
 * @param {string | undefined} [hash]
 * @param {Record<string, boolean>} [directives]
@@ -1268,6 +1275,11 @@ function attr_class(value, hash, directives) {
 function attr_style(value, directives) {
 	var result = to_style(value, directives);
 	return result ? ` style="${escape_html(result, true)}"` : "";
+}
+/** @param {any} array_like_or_iterator */
+function ensure_array_like(array_like_or_iterator) {
+	if (array_like_or_iterator) return array_like_or_iterator.length !== void 0 ? array_like_or_iterator : Array.from(array_like_or_iterator);
+	return [];
 }
 /**
 * @template V
@@ -1295,6 +1307,6 @@ function derived(fn) {
 		return updated_value;
 	};
 }
-export { getContext as a, noop as c, render as i, escape_html as l, attr_style as n, ssr_context as o, derived as r, attr as s, attr_class as t };
+export { render as a, ssr_context as c, escape_html as d, ensure_array_like as i, attr as l, attr_style as n, stringify as o, derived as r, getContext as s, attr_class as t, noop as u };
 
 //# sourceMappingURL=server2.js.map

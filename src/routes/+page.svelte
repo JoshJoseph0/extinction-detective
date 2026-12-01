@@ -1,54 +1,14 @@
 <script>
   import { onMount } from "svelte";
-  import BootSequence from "#lib/components/startup/BootSequence.svelte";
+  import { playStartupAudio } from "#lib/animation/startup.ts";
+  import BootSequence from "#lib/animation/BootSequence.svelte";
 
-  import LoginScreen from "#lib/components/LoginScreen.svelte";
+  import LoginScreen from "#lib/applications/login/LoginScreen.svelte";
 
   let bootComplete = $state(false);
   let loginVisible = $state(false);
 
-  onMount(() => {
-    const welcome = new Audio("/audio/bootaudio/Welcome Investigator.mp3");
-    welcome.preload = "auto";
-    let played = false;
-    let pending = false;
-    let disposed = false;
-
-    function removePlaybackListeners() {
-      window.removeEventListener("pointerdown", playWelcome, true);
-      window.removeEventListener("keydown", playWelcome, true);
-    }
-
-    async function playWelcome() {
-      if (played || pending || disposed) return;
-      pending = true;
-      try {
-        await welcome.play();
-        if (disposed) {
-          welcome.pause();
-          return;
-        }
-        played = true;
-        removePlaybackListeners();
-      } catch {
-        // Browsers may require a user gesture before allowing sound.
-      } finally {
-        pending = false;
-      }
-    }
-
-    window.addEventListener("pointerdown", playWelcome, true);
-    window.addEventListener("keydown", playWelcome, true);
-    void playWelcome();
-
-    return () => {
-      disposed = true;
-      removePlaybackListeners();
-      welcome.pause();
-      welcome.removeAttribute("src");
-      welcome.load();
-    };
-  });
+  onMount(playStartupAudio);
 </script>
 
 {#if loginVisible}

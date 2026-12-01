@@ -2,7 +2,7 @@
 
 
 import { json } from '@sveltejs/kit';
-import { db } from '../../../lib/server/mongodb';
+import { db } from '../../../lib/server/database/mongo-client';
 import type { RequestHandler } from './$types';
 import { randomBytes } from 'node:crypto';
 //this imports auth i made earler in the day, god it was hard to do though
