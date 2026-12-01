@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="540" height="180" viewBox="0 0 540 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Three-sided border" clip-path="url(#clip0_0_21)">
+<path id="Vector" d="M0 3H450C473.074 3 495.203 12.166 511.518 28.4817C527.834 44.7974 537 66.9262 537 90C537 113.074 527.834 135.203 511.518 151.518C495.203 167.834 473.074 177 450 177H0" stroke-width="6" stroke="#31979D"/>
+</g>
+<defs>
+<clipPath id="clip0_0_21">
+<rect width="540" height="180" fill="white"/>
+</clipPath>
+</defs>
+</svg>

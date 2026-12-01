@@ -1,8 +1,29 @@
 <script lang="ts">
+  import { dev } from "$app/env";
+  import { goto } from "$app/navigation";
+  import DesktopPreviewButton from "./buttons/DesktopPreviewButton.svelte";
+  import ReturnToLoginButton from "./buttons/ReturnToLoginButton.svelte";
+
   let { onBack }: { onBack: () => void } = $props();
 </script>
 
-<main class="help-screen">
-  <h1>System Help</h1>
-  <button type="button" onclick={onBack}>Return to login</button>
-</main>
+<section class="panel" aria-label="System help">
+  <p>Use your Afterlight email as your investigator ID. Enter the access code issued with your credentials.</p>
+  <p>Use GET ACCESS on the login screen to request credentials.</p>
+  <ReturnToLoginButton onclick={onBack} />
+  {#if dev}
+    <DesktopPreviewButton onclick={() => { void goto("/desktop?preview=1"); }} />
+  {/if}
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  p {
+    margin: 0;
+    padding-inline-start: var(--action-inset);
+  }
+</style>

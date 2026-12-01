@@ -67,10 +67,10 @@ You can preview the production build with `npm run preview`.
   planet scanning, archives, evidence, communications, and ethics.
 - `src/lib/design-system` contains shared CSS tokens and UI primitives.
   `src/lib/animation` contains boot, sign-in, and mascot motion.
-- `src/lib/assets` is for source assets imported by components. Public assets
-  already used by URL live in `static/images`, `static/animations`, and
-  `static/audio`. Use `static/fonts` and `static/models` for new
-  URL-addressable fonts and models.
+- `src/lib/assets` holds icons, backgrounds, brand artwork, textures, and
+  Mr. Planet artwork and animation frames. Components import these assets.
+  Public boot audio lives in `static/audio/boot`. Use `static/fonts` and
+  `static/models` for URL-addressable fonts and models.
 - `src/lib/server` contains server-only code, including authentication and the
   MongoDB connection in `database`. The `ai`, `world-generation`, and
   terminal application directories are ready for future implementation.

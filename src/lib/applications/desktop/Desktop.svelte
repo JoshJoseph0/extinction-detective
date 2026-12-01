@@ -1,4 +1,7 @@
 <script lang="ts">
+  import commsIcon from "#lib/assets/icons/comms.svg?url";
+  import mailIcon from "#lib/assets/icons/mail.svg?url";
+  import planetScanIcon from "#lib/assets/icons/planet-scan.svg?url";
   import DesktopIcon from "./DesktopIcon.svelte";
   let { userNumber } = $props();
 
@@ -7,17 +10,17 @@
     {
       id: "mail",
       name: "Mail",
-      icon: "/images/icons/mail.svg",
+      icon: mailIcon,
     },
     {
       id: "planet-scan",
       name: "Planet Scan",
-      icon: "/images/icons/planet-scan.svg",
+      icon: planetScanIcon,
     },
     {
       id: "messaging",
       name: "Survivor Messaging",
-      icon: "/images/icons/comms.svg",
+      icon: commsIcon,
     },
   ];
   //for hover effect and going onto the app
@@ -51,7 +54,7 @@
     flex-direction: column;
     min-height: 100dvh;
     background: #0b0907
-      url("/images/bef6c444-61ac-4c2d-b6da-edaa9f72945e%201.svg") center / cover
+      url("../../assets/backgrounds/desktop-background.svg") center / cover
       no-repeat;
     color: #f4a044;
     font-family: "VT323", monospace;

@@ -230,7 +230,7 @@
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: #000 url("/images/Retro CRT Scanline Background.png") center / 100% 100% no-repeat;
+    background: #000 url("../assets/textures/crt-scanlines.png") center / 100% 100% no-repeat;
     transform-origin: center;
   }
 
@@ -259,7 +259,7 @@
     z-index: 998;
     pointer-events: none;
     opacity: 0.075;
-    background: url("/images/tv-static.svg") repeat;
+    background: url("../assets/textures/tv-static.svg") repeat;
     animation: tv-noise 0.24s steps(1, end) infinite;
   }
 

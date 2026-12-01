@@ -1,5 +1,5 @@
 export function playStartupAudio() {
-  const welcome = new Audio("/audio/bootaudio/Welcome Investigator.mp3");
+  const welcome = new Audio("/audio/boot/welcome-investigator.mp3");
   welcome.preload = "auto";
   let played = false;
   let pending = false;

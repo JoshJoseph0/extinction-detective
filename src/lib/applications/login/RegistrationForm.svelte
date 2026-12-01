@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CopyCredentialsButton from "./buttons/CopyCredentialsButton.svelte";
+  import ReturnToLoginButton from "./buttons/ReturnToLoginButton.svelte";
   let {
     userNumber,
     companyEmail,
@@ -30,71 +32,34 @@
   }
 </script>
 
-<main class="help-screen">
-  <section class="receipt">
-    <h1>Registration Successful</h1>
-    <p>Investigator Number: {userNumber}</p>
-    <p>Afterlight Email: {companyEmail}</p>
-    <p>Access Code: {accessCode}</p>
-    <p>Please save these credentials securely.</p>
+<section class="receipt" aria-label="Registration successful">
+  <p role="status">REGISTRATION SUCCESSFUL</p>
+  <p>Investigator Number: {userNumber}</p>
+  <p>Afterlight Email: {companyEmail}</p>
+  <p>Access Code: {accessCode}</p>
+  <p>Please save these credentials securely.</p>
 
-    <button type="button" onclick={copyCredentials}>
-      {copied ? "Copied!" : "Copy Credentials"}
-    </button>
-    {#if copyError}
-      <p class="error" role="alert">{copyError}</p>
-    {/if}
-
-    <button type="button" onclick={onBack}>Return to Login</button>
-  </section>
-</main>
+  <CopyCredentialsButton {copied} onclick={copyCredentials} />
+  {#if copyError}
+    <p class="error" role="alert">{copyError}</p>
+  {/if}
+  <ReturnToLoginButton onclick={onBack} />
+</section>
 
 <style>
-  .help-screen {
-    min-height: 0;
-    width: min(100%, 38rem);
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 16px;
-    padding: 0;
-    color: #d4dbe9;
-    text-align: center;
-  }
-
   .receipt {
-    width: min(100%, 38rem);
-    padding: 24px;
-    background: #c0c0c0;
-    border: 4px outset #ddd;
-    color: #111318;
-  }
-
-  h1 {
-    margin: -24px -24px 20px;
-    padding: 12px;
-    background: #10105e;
-    color: white;
-    font-size: 24px;
-    font-weight: normal;
+    display: grid;
+    gap: 0.65rem;
   }
 
   p {
     overflow-wrap: anywhere;
-  }
-
-  button {
-    margin: 8px;
-    padding: 10px 16px;
-    background: #c0c0c0;
-    border: 3px outset #ddd;
-  }
-
-  button:active {
-    border-style: inset;
+    margin: 0;
+    padding-inline-start: var(--action-inset);
   }
 
   .error {
-    color: #721212;
+    border-left: 3px solid var(--afterlight-error);
+    color: var(--afterlight-orange);
   }
 </style>
