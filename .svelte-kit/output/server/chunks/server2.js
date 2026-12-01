@@ -238,6 +238,7 @@ function get_or_init_context_map(context, name) {
 // node_modules/svelte/src/internal/server/hydration.js
 var BLOCK_OPEN = `<!--[-->`;
 var BLOCK_CLOSE = `<!--]-->`;
+var EMPTY_COMMENT = `<!---->`;
 // node_modules/svelte/src/utils.js
 /**
 * Attributes that are boolean, i.e. they are present or not present.
@@ -1215,6 +1216,19 @@ function render(component, options = {}) {
 	return Renderer.render(component, options);
 }
 /**
+* @param {string} hash
+* @param {Renderer} renderer
+* @param {(renderer: Renderer) => Promise<void> | void} fn
+* @returns {void}
+*/
+function head(hash, renderer, fn) {
+	renderer.head((renderer) => {
+		renderer.push(`<!--${hash}-->`);
+		renderer.child(fn);
+		renderer.push(EMPTY_COMMENT);
+	});
+}
+/**
 * @param {Record<string, unknown>} attrs
 * @param {string} [css_hash]
 * @param {Record<string, boolean>} [classes]
@@ -1253,11 +1267,23 @@ function attributes(attrs, css_hash, classes, styles, flags = 0) {
 	return attr_str;
 }
 /**
-* @param {unknown} value
-* @returns {string}
+* @param {Record<string, unknown>[]} props
+* @returns {Record<string, unknown>}
 */
-function stringify(value) {
-	return typeof value === "string" ? value : value == null ? "" : value + "";
+function spread_props(props) {
+	/** @type {Record<string, unknown>} */
+	const merged_props = {};
+	let key;
+	for (let i = 0; i < props.length; i++) {
+		const obj = props[i];
+		if (obj == null) continue;
+		for (key of Object.keys(obj)) {
+			const desc = Object.getOwnPropertyDescriptor(obj, key);
+			if (desc) Object.defineProperty(merged_props, key, desc);
+			else merged_props[key] = obj[key];
+		}
+	}
+	return merged_props;
 }
 /**
 * @param {any} value
@@ -1275,6 +1301,19 @@ function attr_class(value, hash, directives) {
 function attr_style(value, directives) {
 	var result = to_style(value, directives);
 	return result ? ` style="${escape_html(result, true)}"` : "";
+}
+/**
+* Legacy mode: If the prop has a fallback and is bound in the
+* parent component, propagate the fallback value upwards.
+* @param {Record<string, unknown>} props_parent
+* @param {Record<string, unknown>} props_now
+*/
+function bind_props(props_parent, props_now) {
+	for (const key of Object.keys(props_now)) {
+		const initial_value = props_parent[key];
+		const value = props_now[key];
+		if (initial_value === void 0 && value !== void 0 && Object.getOwnPropertyDescriptor(props_parent, key)?.set) props_parent[key] = value;
+	}
 }
 /** @param {any} array_like_or_iterator */
 function ensure_array_like(array_like_or_iterator) {
@@ -1307,6 +1346,6 @@ function derived(fn) {
 		return updated_value;
 	};
 }
-export { render as a, ssr_context as c, escape_html as d, ensure_array_like as i, attr as l, attr_style as n, stringify as o, derived as r, getContext as s, attr_class as t, noop as u };
+export { derived as a, render as c, attr as d, noop as f, bind_props as i, spread_props as l, attr_style as n, ensure_array_like as o, escape_html as p, attributes as r, head as s, attr_class as t, getContext as u };
 
 //# sourceMappingURL=server2.js.map

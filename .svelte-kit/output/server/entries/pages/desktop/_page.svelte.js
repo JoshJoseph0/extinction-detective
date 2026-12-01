@@ -1,4 +1,4 @@
-import { d as escape_html, i as ensure_array_like, l as attr } from "../../../chunks/server2.js";
+import { d as attr, o as ensure_array_like, p as escape_html } from "../../../chunks/server2.js";
 import "../../../chunks/auth-client.js";
 import "../../../chunks/navigation.js";
 // src/lib/assets/icons/comms.svg?url

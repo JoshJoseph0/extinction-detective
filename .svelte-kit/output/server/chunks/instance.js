@@ -5,7 +5,7 @@ import { Redirect, SvelteKitError } from "@sveltejs/kit/internal";
 import { merge_tracing, otel, record_span, with_request_store } from "@sveltejs/kit/internal/server";
 import * as devalue from "devalue";
 import { i as set_env, n as explicit_public_env, r as rendered_env } from "./config.js";
-import { a as render, d as escape_html$1, r as derived } from "./server2.js";
+import { a as derived, c as render, p as escape_html$1 } from "./server2.js";
 import { t as afterNavigate } from "./navigation.js";
 import { parseCookie, parseSetCookie, stringifySetCookie } from "cookie";
 // node_modules/@sveltejs/kit/src/runtime/server/endpoint.js
@@ -213,7 +213,7 @@ function server_data_serializer(event, state) {
 	let promise_id = 1;
 	let max_nodes = -1;
 	const iterator = create_async_iterator();
-	const global = "__sveltekit_u1posy";
+	const global = "__sveltekit_tr6rf";
 	/** @param {number} index */
 	function get_replacer(index) {
 		/** @param {any} thing */
@@ -1486,7 +1486,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			"crossorigin"
 		]);
 	}
-	const global = "__sveltekit_u1posy";
+	const global = "__sveltekit_tr6rf";
 	const { data, chunks } = data_serializer.get_data(csp);
 	if (page_config.ssr && page_config.csr) body += `\n\t\t\t${fetched.map((item) => serialize_data(item, resolve_opts.filterSerializedResponseHeaders, is_prerendering(state))).join("\n			")}`;
 	if (page_config.csr && client) {
@@ -1510,7 +1510,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			}
 		}
 		const blocks = [];
-		const properties = [`base: ${base_expression}`, `version: ${s("1796141046118")}`];
+		const properties = [`base: ${base_expression}`, `version: ${s("1796141883213")}`];
 		if (assets) properties.push(`assets: ${s(assets)}`);
 		if (client.uses_env_dynamic_public) properties.push(`env: ${load_env_eagerly ? "null" : devalue.uneval(rendered_env)}`);
 		if (chunks) {
