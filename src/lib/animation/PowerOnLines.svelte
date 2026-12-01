@@ -14,15 +14,26 @@
   let host: HTMLDivElement;
   let ready = $state(false);
   let active = $state(false);
-  let play: ((reveal: () => void, complete: () => void) => void) | undefined;
+  let initialization: Promise<void> | undefined;
+  let play: ((readout: (progress: number) => void, reveal: () => void, complete: () => void) => void) | undefined;
+  let slide: ((from: number, to: number, width: () => number, update: (row: number) => void) => Promise<void>) | undefined;
 
-  export function powerOn(reveal: () => void, complete: () => void) {
-    if (play && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      play(reveal, complete);
-    } else {
-      reveal();
-      complete();
+  export async function slidePanel(from: number, to: number, width: () => number, update: (row: number) => void) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    await initialization;
+    await slide?.(from, to, width, update);
+  }
+
+  export async function powerOn(readout: (progress: number) => void, reveal: () => void, complete: () => void) {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      await initialization;
+      if (play) {
+        play(readout, reveal, complete);
+        return;
+      }
     }
+    reveal();
+    complete();
   }
 
   onMount(() => {
@@ -31,6 +42,7 @@
     let graphics: Graphics;
     let observer: ResizeObserver | undefined;
     let stopAnimation: (() => void) | undefined;
+    let panelOutline: { row: number; width: () => number } | undefined;
     const progress = { cover: 0, release: 0 };
     let phase: "idle" | "cover" | "release" = "idle";
 
@@ -80,6 +92,16 @@
         }
       });
 
+      if (panelOutline) {
+        const y = panelOutline.row * rowHeight;
+        const panelHeight = 3 * rowHeight;
+        const stroke = panelHeight / 30;
+        const radius = (panelHeight - stroke) / 2;
+        graphics
+          .roundRect(-radius, y + stroke / 2, panelOutline.width() + radius - stroke / 2, panelHeight - stroke, radius)
+          .stroke({ color: "#31979D", width: stroke, alignment: 0.5 });
+      }
+
       app.render();
     }
 
@@ -117,7 +139,33 @@
         draw();
         ready = true;
 
-        play = (reveal, complete) => {
+        slide = (from, to, width, update) => new Promise<void>((resolve) => {
+          const outline = { row: from, width };
+          panelOutline = outline;
+          const repaint = () => {
+            update(outline.row);
+            draw();
+          };
+          repaint();
+          const tween = gsap.to(outline, {
+            row: to,
+            duration: 0.46,
+            ease: "power3.inOut",
+            onUpdate: repaint,
+            onComplete: () => {
+              panelOutline = undefined;
+              stopAnimation = undefined;
+              draw();
+              resolve();
+            },
+          });
+          stopAnimation = () => {
+            tween.kill();
+            resolve();
+          };
+        });
+
+        play = (readout, reveal, complete) => {
           active = true;
           phase = "cover";
           const timeline = gsap.timeline({
@@ -131,8 +179,16 @@
             },
           });
           stopAnimation = () => timeline.kill();
+          const boot = { progress: 0 };
           timeline
             .to(progress, { cover: 1, duration: 0.72, ease: "power2.inOut" })
+            .call(() => readout(0))
+            .to(boot, {
+              progress: 1,
+              duration: 2.6,
+              ease: "none",
+              onUpdate: () => readout(boot.progress),
+            })
             .call(() => {
               phase = "release";
               reveal();
@@ -147,10 +203,11 @@
       }
     }
 
-    void initialize();
+    initialization = initialize();
     return () => {
       disposed = true;
       play = undefined;
+      slide = undefined;
       stopAnimation?.();
       observer?.disconnect();
       app?.destroy(true, { children: true });

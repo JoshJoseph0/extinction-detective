@@ -1,6 +1,16 @@
+@font-face {
+  font-family: "Afterlight Display";
+  src: url("/fonts/Afterlight-Display.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0020, U+0041-005A;
+}
+
 :root {
   --surface-color: #050510;
   --text-color: #d4dbe9;
   --focus-color: #507dff;
   --interface-font: "VT323", monospace;
+  --afterlight-display-font: "Afterlight Display", "IBM Plex Mono", monospace;
 }

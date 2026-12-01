@@ -3,7 +3,9 @@
   import { goto } from "$app/navigation";
   import { dev } from "$app/env";
   import { authClient } from "#lib/auth-client.ts";
+  import BootSequence from "#lib/animation/BootSequence.svelte";
   import PowerOnLines from "#lib/animation/PowerOnLines.svelte";
+  import panelOutline from "#lib/assets/brand/welcome/button-outline.svg?url";
   import AccessPanel from "./AccessPanel.svelte";
   import SystemHelp from "./SystemHelp.svelte";
   import WelcomeHeading from "./WelcomeHeading.svelte";
@@ -16,22 +18,39 @@
   let powerOnComplete = $state(false);
   const powered = $derived(!requirePowerOn || powerOnComplete);
   let powering = $state(false);
+  let bootProgress = $state<number>();
   let lines: ReturnType<typeof PowerOnLines> | undefined;
   let usernameInput = $state<HTMLInputElement>();
   let accessControl = $state<HTMLDivElement>();
   let helpControl = $state<HTMLDivElement>();
   let username = $state("");
   let accessCode = $state("");
-  let showSystemHelp = $state(false);
-  let showAccess = $state(false);
+  const panels = {
+    access: { label: "GET ACCESS", row: 11 },
+    help: { label: "GET HELP", row: 15 },
+  };
+  type Panel = keyof typeof panels;
+  let panel = $state<Panel>();
+  let sliding = $state(false);
+  let titleRow = $state(0);
+  let panelTitle = $state<HTMLHeadingElement>();
   let errorMessage = $state("");
   let loading = $state(false);
 
   function powerOn() {
     if (powering || !lines) return;
     powering = true;
+    if (!document.fullscreenElement && document.fullscreenEnabled) {
+      void document.documentElement.requestFullscreen().catch(() => {
+        // Continue powering on when the browser declines fullscreen.
+      });
+    }
     lines.powerOn(
-      () => (powerOnComplete = true),
+      (progress) => (bootProgress = progress),
+      () => {
+        bootProgress = undefined;
+        powerOnComplete = true;
+      },
       async () => {
         powering = false;
         await tick();
@@ -40,11 +59,34 @@
     );
   }
 
-  async function closePanel(panel: "access" | "help") {
-    showAccess = false;
-    showSystemHelp = false;
+  async function slidePanel(from: number, to: number) {
+    titleRow = from;
     await tick();
-    const previousControl = panel === "access" ? accessControl : helpControl;
+    await lines?.slidePanel(from, to, () => panelTitle?.offsetWidth ?? 0, (row) => {
+      titleRow = row;
+    });
+    titleRow = to;
+  }
+
+  async function openPanel(next: Panel) {
+    if (sliding || loading) return;
+    sliding = true;
+    panel = next;
+    await slidePanel(panels[next].row, 0);
+    sliding = false;
+    await tick();
+    panelTitle?.focus();
+  }
+
+  async function closePanel() {
+    if (!panel || sliding) return;
+    const previous = panel;
+    sliding = true;
+    await slidePanel(0, panels[previous].row);
+    panel = undefined;
+    sliding = false;
+    await tick();
+    const previousControl = previous === "access" ? accessControl : helpControl;
     previousControl?.querySelector("button")?.focus();
   }
 
@@ -93,24 +135,43 @@
 <main class="workstation">
   <PowerOnLines bind:this={lines} />
 
+  {#if bootProgress !== undefined}
+    <div class="terminal-overlay">
+      <BootSequence progress={bootProgress} />
+    </div>
+  {/if}
+
   <div class="interface" inert={powering}>
-    <header>
-      <WelcomeHeading />
-      <p>Planetary Recovery Division</p>
-    </header>
+    {#if !panel}
+      <header>
+        <WelcomeHeading />
+        <p>Planetary Recovery Division</p>
+      </header>
+    {/if}
 
     {#if !powered}
       <div class="power-control">
         <PowerOnButton onclick={powerOn} />
       </div>
-    {:else if showSystemHelp}
-      <div class="secondary-screen">
-        <SystemHelp onBack={() => closePanel("help")} />
-      </div>
-    {:else if showAccess}
-      <div class="secondary-screen">
-        <AccessPanel onBack={() => closePanel("access")} />
-      </div>
+    {:else if panel}
+      <h1
+        class="panel-title"
+        class:sliding
+        id="panel-title"
+        tabindex="-1"
+        bind:this={panelTitle}
+        style:--title-row={titleRow}
+        style:--panel-outline={`url("${panelOutline}")`}
+      >{panels[panel].label}</h1>
+      {#if !sliding}
+        <section class="secondary-screen" aria-labelledby="panel-title">
+          {#if panel === "help"}
+            <SystemHelp onBack={closePanel} />
+          {:else}
+            <AccessPanel onBack={closePanel} />
+          {/if}
+        </section>
+      {/if}
     {:else}
       <form onsubmit={login} aria-busy={loading}>
         <input
@@ -147,8 +208,8 @@
 
         <div class="actions">
           <LogInButton busy={loading} />
-          <div bind:this={accessControl}><GetAccessButton onclick={() => (showAccess = true)} /></div>
-          <div bind:this={helpControl}><GetHelpButton onclick={() => (showSystemHelp = true)} /></div>
+          <div bind:this={accessControl}><GetAccessButton onclick={() => openPanel("access")} /></div>
+          <div bind:this={helpControl}><GetHelpButton onclick={() => openPanel("help")} /></div>
         </div>
       </form>
     {/if}
@@ -177,11 +238,20 @@
     --row: calc(100cqh / 18);
     --action-height: calc(3 * var(--row));
     --action-inset: 3.125cqw;
+    --action-width: max(28.125cqw, 11rem);
     position: absolute;
     inset: 0;
     z-index: 1;
     font-size: clamp(0.85rem, 2.96cqh, 1.35rem);
   }
+
+  .terminal-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
 
   header {
     position: absolute;
@@ -235,7 +305,26 @@
     left: 0;
     display: grid;
     gap: var(--row);
-    width: max(28.125cqw, 11rem);
+    width: var(--action-width);
+  }
+
+  .panel-title {
+    position: absolute;
+    top: calc(var(--title-row) * var(--row));
+    left: 0;
+    display: flex;
+    align-items: center;
+    width: var(--action-width);
+    height: var(--action-height);
+    margin: 0;
+    padding-left: var(--action-inset);
+    background: var(--panel-outline) left center / 100% 100% no-repeat;
+    font: inherit;
+    font-weight: 500;
+  }
+
+  .panel-title.sliding {
+    background: none;
   }
 
   .login-error {
@@ -253,13 +342,23 @@
 
   .secondary-screen {
     position: absolute;
-    top: calc(3 * var(--row));
+    top: calc(4 * var(--row));
     left: 0;
-    width: min(60cqw, 42rem);
-    max-height: calc(14 * var(--row));
+    width: min(56.25cqw, 42rem);
+    max-height: calc(13 * var(--row));
     overflow: auto;
     font-size: 0.95rem;
-    --action-height: 3.5rem;
+    --panel-control-width: var(--action-width);
+    animation: reveal-panel 240ms ease-out;
+  }
+
+  @keyframes reveal-panel {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .secondary-screen { animation: none; }
   }
 
   @media (max-width: 600px) {

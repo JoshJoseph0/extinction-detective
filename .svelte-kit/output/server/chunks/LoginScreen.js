@@ -2,6 +2,175 @@ import { a as derived, d as attr, i as bind_props, l as spread_props, n as attr_
 import { t as tick } from "./index-server.js";
 import "./navigation.js";
 import "./auth-client.js";
+// src/lib/assets/mr-planet/animations/access-denied-still.svg?url&no-inline
+var access_denied_still_default = "/_app/immutable/assets/access-denied-still.COc_F663.svg";
+// src/lib/assets/mr-planet/animations/access-denied.svg?url&no-inline
+var access_denied_default = "/_app/immutable/assets/access-denied.DKzqzkUn.svg";
+// src/lib/assets/mr-planet/animations/celebration-still.svg?url&no-inline
+var celebration_still_default = "/_app/immutable/assets/celebration-still.B7OVNPdA.svg";
+// src/lib/assets/mr-planet/animations/celebration.svg?url&no-inline
+var celebration_default = "/_app/immutable/assets/celebration.CH87z8qs.svg";
+// src/lib/assets/mr-planet/animations/fake-reassurance-still.svg?url&no-inline
+var fake_reassurance_still_default = "/_app/immutable/assets/fake-reassurance-still.C2mcRqa-.svg";
+// src/lib/assets/mr-planet/animations/fake-reassurance.svg?url&no-inline
+var fake_reassurance_default = "/_app/immutable/assets/fake-reassurance.B0VR_Isf.svg";
+// src/lib/assets/mr-planet/animations/hiding-evidence-still.svg?url&no-inline
+var hiding_evidence_still_default = "/_app/immutable/assets/hiding-evidence-still.xSoScc-S.svg";
+// src/lib/assets/mr-planet/animations/hiding-evidence.svg?url&no-inline
+var hiding_evidence_default = "/_app/immutable/assets/hiding-evidence.D6yQeTgR.svg";
+// src/lib/assets/mr-planet/animations/idle-still.svg?url&no-inline
+var idle_still_default = "/_app/immutable/assets/idle-still.DJhJ_8ZG.svg";
+// src/lib/assets/mr-planet/animations/idle.svg?url&no-inline
+var idle_default = "/_app/immutable/assets/idle.BHWs4I5v.svg";
+// src/lib/assets/mr-planet/animations/legacy-attention-still.svg?url&no-inline
+var legacy_attention_still_default = "/_app/immutable/assets/legacy-attention-still.WPMqWy1P.svg";
+// src/lib/assets/mr-planet/animations/legacy-attention.svg?url&no-inline
+var legacy_attention_default = "/_app/immutable/assets/legacy-attention.uC5TEYYj.svg";
+// src/lib/assets/mr-planet/animations/legacy-celebration-still.svg?url&no-inline
+var legacy_celebration_still_default = "/_app/immutable/assets/legacy-celebration-still.DGRiXSmw.svg";
+// src/lib/assets/mr-planet/animations/legacy-celebration.svg?url&no-inline
+var legacy_celebration_default = "/_app/immutable/assets/legacy-celebration.BLNbOT8i.svg";
+// src/lib/assets/mr-planet/animations/legacy-idle-still.svg?url&no-inline
+var legacy_idle_still_default = "/_app/immutable/assets/legacy-idle-still.D580Gf-M.svg";
+// src/lib/assets/mr-planet/animations/legacy-idle.svg?url&no-inline
+var legacy_idle_default = "/_app/immutable/assets/legacy-idle.S3EnGC1P.svg";
+// src/lib/assets/mr-planet/animations/legacy-nervous-still.svg?url&no-inline
+var legacy_nervous_still_default = "/_app/immutable/assets/legacy-nervous-still.D1UmE3ko.svg";
+// src/lib/assets/mr-planet/animations/legacy-nervous.svg?url&no-inline
+var legacy_nervous_default = "/_app/immutable/assets/legacy-nervous.v4ZjlFud.svg";
+// src/lib/assets/mr-planet/animations/legacy-system-glitch-still.svg?url&no-inline
+var legacy_system_glitch_still_default = "/_app/immutable/assets/legacy-system-glitch-still.DlG_BdH1.svg";
+// src/lib/assets/mr-planet/animations/legacy-system-glitch.svg?url&no-inline
+var legacy_system_glitch_default = "/_app/immutable/assets/legacy-system-glitch.DAKTjMNl.svg";
+// src/lib/assets/mr-planet/animations/loading-full-turn-still.svg?url&no-inline
+var loading_full_turn_still_default = "/_app/immutable/assets/loading-full-turn-still.CjWrqZ0D.svg";
+// src/lib/assets/mr-planet/animations/loading-full-turn.svg?url&no-inline
+var loading_full_turn_default = "/_app/immutable/assets/loading-full-turn.CLDAN-ta.svg";
+// src/lib/assets/mr-planet/animations/loading-wordmark-still.svg?url&no-inline
+var loading_wordmark_still_default = "/_app/immutable/assets/loading-wordmark-still.DqWkQixN.svg";
+// src/lib/assets/mr-planet/animations/loading-wordmark.svg?url&no-inline
+var loading_wordmark_default = "/_app/immutable/assets/loading-wordmark.fywpNRs6.svg";
+// src/lib/assets/mr-planet/animations/planet-front.svg?url&no-inline
+var planet_front_default = "/_app/immutable/assets/planet-front.2T1UCrBv.svg";
+// src/lib/assets/mr-planet/animations/planet-rear.svg?url&no-inline
+var planet_rear_default = "/_app/immutable/assets/planet-rear.BfKMO8b-.svg";
+// src/lib/assets/mr-planet/animations/planet-spin-still.svg?url&no-inline
+var planet_spin_still_default = "/_app/immutable/assets/planet-spin-still.DnqAMUQQ.svg";
+// src/lib/assets/mr-planet/animations/planet-spin.svg?url&no-inline
+var planet_spin_default = "/_app/immutable/assets/planet-spin.Dp0UbGWR.svg";
+// src/lib/assets/mr-planet/animations/pointing-still.svg?url&no-inline
+var pointing_still_default = "/_app/immutable/assets/pointing-still.C03BanwY.svg";
+// src/lib/assets/mr-planet/animations/pointing.svg?url&no-inline
+var pointing_default = "/_app/immutable/assets/pointing.6JxJDyj0.svg";
+// src/lib/assets/mr-planet/animations/reading-clipboard-still.svg?url&no-inline
+var reading_clipboard_still_default = "/_app/immutable/assets/reading-clipboard-still.DiothTLI.svg";
+// src/lib/assets/mr-planet/animations/reading-clipboard.svg?url&no-inline
+var reading_clipboard_default = "/_app/immutable/assets/reading-clipboard.BHn4MoIn.svg";
+// src/lib/assets/mr-planet/animations/searching-still.svg?url&no-inline
+var searching_still_default = "/_app/immutable/assets/searching-still.tQ4r7F1V.svg";
+// src/lib/assets/mr-planet/animations/searching.svg?url&no-inline
+var searching_default = "/_app/immutable/assets/searching.c6z1qBR0.svg";
+// src/lib/assets/mr-planet/animations/silent-stare-still.svg?url&no-inline
+var silent_stare_still_default = "/_app/immutable/assets/silent-stare-still.B8d3N0rK.svg";
+// src/lib/assets/mr-planet/animations/silent-stare.svg?url&no-inline
+var silent_stare_default = "/_app/immutable/assets/silent-stare.BO7--oOQ.svg";
+// src/lib/assets/mr-planet/animations/suspicious-glance-still.svg?url&no-inline
+var suspicious_glance_still_default = "/_app/immutable/assets/suspicious-glance-still.DllQu-RD.svg";
+// src/lib/assets/mr-planet/animations/suspicious-glance.svg?url&no-inline
+var suspicious_glance_default = "/_app/immutable/assets/suspicious-glance.CQ5cGT3F.svg";
+// src/lib/assets/mr-planet/animations/system-glitch-still.svg?url&no-inline
+var system_glitch_still_default = "/_app/immutable/assets/system-glitch-still.YMncj_03.svg";
+// src/lib/assets/mr-planet/animations/system-glitch.svg?url&no-inline
+var system_glitch_default = "/_app/immutable/assets/system-glitch.DdBxZrHj.svg";
+// src/lib/assets/mr-planet/animations/talking-still.svg?url&no-inline
+var talking_still_default = "/_app/immutable/assets/talking-still.Dv5L0iPc.svg";
+// src/lib/assets/mr-planet/animations/talking.svg?url&no-inline
+var talking_default = "/_app/immutable/assets/talking.D2wSxnED.svg";
+// src/lib/assets/mr-planet/animations/thinking-still.svg?url&no-inline
+var thinking_still_default = "/_app/immutable/assets/thinking-still.CMYwzAKL.svg";
+// src/lib/assets/mr-planet/animations/thinking.svg?url&no-inline
+var thinking_default = "/_app/immutable/assets/thinking.B9IlYVDh.svg";
+// src/lib/assets/mr-planet/animations/thumbs-down-still.svg?url&no-inline
+var thumbs_down_still_default = "/_app/immutable/assets/thumbs-down-still.GFSX9kGy.svg";
+// src/lib/assets/mr-planet/animations/thumbs-down.svg?url&no-inline
+var thumbs_down_default = "/_app/immutable/assets/thumbs-down.DLcf4ovD.svg";
+// src/lib/assets/mr-planet/animations/warning-still.svg?url&no-inline
+var warning_still_default = "/_app/immutable/assets/warning-still.Dsxs4qF-.svg";
+// src/lib/assets/mr-planet/animations/warning.svg?url&no-inline
+var warning_default = "/_app/immutable/assets/warning.BDCMQKmr.svg";
+// src/lib/assets/mr-planet/animations/welcome-wave-still.svg?url&no-inline
+var welcome_wave_still_default = "/_app/immutable/assets/welcome-wave-still.BHN_N8Xk.svg";
+// src/lib/assets/mr-planet/animations/welcome-wave.svg?url&no-inline
+var welcome_wave_default = "/_app/immutable/assets/welcome-wave.JEcfoxYW.svg";
+// src/lib/animation/AfterlightAnimation.svelte
+function AfterlightAnimation($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { name = "idle", alt = "", width = 240, animated = true } = $$props;
+		const size = derived(() => typeof width === "number" ? `${width}px` : width);
+		const animationFiles = /* #__PURE__ */ Object.assign({
+			"../assets/mr-planet/animations/access-denied-still.svg": access_denied_still_default,
+			"../assets/mr-planet/animations/access-denied.svg": access_denied_default,
+			"../assets/mr-planet/animations/celebration-still.svg": celebration_still_default,
+			"../assets/mr-planet/animations/celebration.svg": celebration_default,
+			"../assets/mr-planet/animations/fake-reassurance-still.svg": fake_reassurance_still_default,
+			"../assets/mr-planet/animations/fake-reassurance.svg": fake_reassurance_default,
+			"../assets/mr-planet/animations/hiding-evidence-still.svg": hiding_evidence_still_default,
+			"../assets/mr-planet/animations/hiding-evidence.svg": hiding_evidence_default,
+			"../assets/mr-planet/animations/idle-still.svg": idle_still_default,
+			"../assets/mr-planet/animations/idle.svg": idle_default,
+			"../assets/mr-planet/animations/legacy-attention-still.svg": legacy_attention_still_default,
+			"../assets/mr-planet/animations/legacy-attention.svg": legacy_attention_default,
+			"../assets/mr-planet/animations/legacy-celebration-still.svg": legacy_celebration_still_default,
+			"../assets/mr-planet/animations/legacy-celebration.svg": legacy_celebration_default,
+			"../assets/mr-planet/animations/legacy-idle-still.svg": legacy_idle_still_default,
+			"../assets/mr-planet/animations/legacy-idle.svg": legacy_idle_default,
+			"../assets/mr-planet/animations/legacy-nervous-still.svg": legacy_nervous_still_default,
+			"../assets/mr-planet/animations/legacy-nervous.svg": legacy_nervous_default,
+			"../assets/mr-planet/animations/legacy-system-glitch-still.svg": legacy_system_glitch_still_default,
+			"../assets/mr-planet/animations/legacy-system-glitch.svg": legacy_system_glitch_default,
+			"../assets/mr-planet/animations/loading-full-turn-still.svg": loading_full_turn_still_default,
+			"../assets/mr-planet/animations/loading-full-turn.svg": loading_full_turn_default,
+			"../assets/mr-planet/animations/loading-wordmark-still.svg": loading_wordmark_still_default,
+			"../assets/mr-planet/animations/loading-wordmark.svg": loading_wordmark_default,
+			"../assets/mr-planet/animations/planet-front.svg": planet_front_default,
+			"../assets/mr-planet/animations/planet-rear.svg": planet_rear_default,
+			"../assets/mr-planet/animations/planet-spin-still.svg": planet_spin_still_default,
+			"../assets/mr-planet/animations/planet-spin.svg": planet_spin_default,
+			"../assets/mr-planet/animations/pointing-still.svg": pointing_still_default,
+			"../assets/mr-planet/animations/pointing.svg": pointing_default,
+			"../assets/mr-planet/animations/reading-clipboard-still.svg": reading_clipboard_still_default,
+			"../assets/mr-planet/animations/reading-clipboard.svg": reading_clipboard_default,
+			"../assets/mr-planet/animations/searching-still.svg": searching_still_default,
+			"../assets/mr-planet/animations/searching.svg": searching_default,
+			"../assets/mr-planet/animations/silent-stare-still.svg": silent_stare_still_default,
+			"../assets/mr-planet/animations/silent-stare.svg": silent_stare_default,
+			"../assets/mr-planet/animations/suspicious-glance-still.svg": suspicious_glance_still_default,
+			"../assets/mr-planet/animations/suspicious-glance.svg": suspicious_glance_default,
+			"../assets/mr-planet/animations/system-glitch-still.svg": system_glitch_still_default,
+			"../assets/mr-planet/animations/system-glitch.svg": system_glitch_default,
+			"../assets/mr-planet/animations/talking-still.svg": talking_still_default,
+			"../assets/mr-planet/animations/talking.svg": talking_default,
+			"../assets/mr-planet/animations/thinking-still.svg": thinking_still_default,
+			"../assets/mr-planet/animations/thinking.svg": thinking_default,
+			"../assets/mr-planet/animations/thumbs-down-still.svg": thumbs_down_still_default,
+			"../assets/mr-planet/animations/thumbs-down.svg": thumbs_down_default,
+			"../assets/mr-planet/animations/warning-still.svg": warning_still_default,
+			"../assets/mr-planet/animations/warning.svg": warning_default,
+			"../assets/mr-planet/animations/welcome-wave-still.svg": welcome_wave_still_default,
+			"../assets/mr-planet/animations/welcome-wave.svg": welcome_wave_default
+		});
+		function animationUrl(name, animated) {
+			return animationFiles[`../assets/mr-planet/animations/${name}${animated ? "" : "-still"}.svg`];
+		}
+		const visible = derived(() => ({
+			name,
+			animated
+		}));
+		$$renderer.push(`<span class="animation svelte-h0ud04"${attr_style("", { width: size() })}><!---->`);
+		$$renderer.push(`<picture class="svelte-h0ud04"><source media="(prefers-reduced-motion: reduce)"${attr("srcset", animationUrl(visible().name, false))}/> <img${attr("src", animationUrl(visible().name, visible().animated))}${attr("alt", alt)} decoding="async" class="svelte-h0ud04"/></picture>`);
+		$$renderer.push(`<!----></span>`);
+	});
+}
 // src/lib/animation/PowerOnLines.svelte
 function PowerOnLines($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
@@ -32,7 +201,14 @@ function PowerOnLines($$renderer, $$props) {
 			}
 		];
 		let active = false;
-		function powerOn(reveal, complete) {
+		let initialization;
+		async function slidePanel(from, to, width, update) {
+			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+			await initialization;
+			await void 0;
+		}
+		async function powerOn(readout, reveal, complete) {
+			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) await initialization;
 			reveal();
 			complete();
 		}
@@ -51,9 +227,14 @@ function PowerOnLines($$renderer, $$props) {
 			$$renderer.push(`<!--]-->`);
 		}
 		$$renderer.push(`<!--]--></div>`);
-		bind_props($$props, { powerOn });
+		bind_props($$props, {
+			slidePanel,
+			powerOn
+		});
 	});
 }
+// src/lib/assets/brand/welcome/button-outline.svg?url
+var button_outline_default = "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='540'%20height='180'%20viewBox='0%200%20540%20180'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Three-sided%20border'%20clip-path='url(%23clip0_0_21)'%3e%3cpath%20id='Vector'%20d='M0%203H450C473.074%203%20495.203%2012.166%20511.518%2028.4817C527.834%2044.7974%20537%2066.9262%20537%2090C537%20113.074%20527.834%20135.203%20511.518%20151.518C495.203%20167.834%20473.074%20177%20450%20177H0'%20stroke-width='6'%20stroke='%2331979D'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_0_21'%3e%3crect%20width='540'%20height='180'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e";
 // src/lib/design-system/Button.svelte
 function Button($$renderer, $$props) {
 	let { children, type = "button", $$slots, $$events, ...attributes$1 } = $$props;
@@ -64,8 +245,6 @@ function Button($$renderer, $$props) {
 	children?.($$renderer);
 	$$renderer.push(`<!----></button>`);
 }
-// src/lib/assets/brand/welcome/button-outline.svg?url
-var button_outline_default = "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='540'%20height='180'%20viewBox='0%200%20540%20180'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Three-sided%20border'%20clip-path='url(%23clip0_0_21)'%3e%3cpath%20id='Vector'%20d='M0%203H450C473.074%203%20495.203%2012.166%20511.518%2028.4817C527.834%2044.7974%20537%2066.9262%20537%2090C537%20113.074%20527.834%20135.203%20511.518%20151.518C495.203%20167.834%20473.074%20177%20450%20177H0'%20stroke-width='6'%20stroke='%2331979D'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_0_21'%3e%3crect%20width='540'%20height='180'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e";
 // src/lib/applications/login/buttons/EdgeButton.svelte
 function EdgeButton($$renderer, $$props) {
 	let { children, $$slots, $$events, ...attributes } = $$props;
@@ -120,7 +299,7 @@ function AccessPanel($$renderer, $$props) {
 function SystemHelp($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		let { onBack } = $$props;
-		$$renderer.push(`<section class="panel svelte-sovb33" aria-label="System help"><p class="svelte-sovb33">Use your Afterlight email as your investigator ID. Enter the access code issued with your credentials.</p> <p class="svelte-sovb33">Use GET ACCESS on the login screen to request credentials.</p> `);
+		$$renderer.push(`<section class="panel svelte-sovb33" aria-label="System help"><p class="svelte-sovb33">Enter your Afterlight email as your investigator ID. Use the access code issued with your credentials.</p> <p class="svelte-sovb33">First assignment? Return to login and select GET ACCESS to request investigator credentials.</p> `);
 		ReturnToLoginButton($$renderer, { onclick: onBack });
 		$$renderer.push(`<!----> `);
 		$$renderer.push("<!--[-1-->");
@@ -212,13 +391,42 @@ function LoginScreen($$renderer, $$props) {
 		let powering = false;
 		let username = "";
 		let accessCode = "";
-		let showSystemHelp = false;
-		let showAccess = false;
+		const panels = {
+			access: {
+				label: "GET ACCESS",
+				row: 11
+			},
+			help: {
+				label: "GET HELP",
+				row: 15
+			}
+		};
+		let panel = void 0;
+		let sliding = false;
+		let titleRow = 0;
 		let loading = false;
 		function powerOn() {}
-		async function closePanel(panel) {
-			showAccess = false;
-			showSystemHelp = false;
+		async function slidePanel(from, to) {
+			titleRow = from;
+			await /* @__PURE__ */ tick();
+			await void 0;
+			titleRow = to;
+		}
+		async function openPanel(next) {
+			if (sliding || loading) return;
+			sliding = true;
+			panel = next;
+			await slidePanel(panels[next].row, 0);
+			sliding = false;
+			await /* @__PURE__ */ tick();
+		}
+		async function closePanel() {
+			if (!panel || sliding) return;
+			const previous = panel;
+			sliding = true;
+			await slidePanel(0, panels[previous].row);
+			panel = void 0;
+			sliding = false;
 			await /* @__PURE__ */ tick();
 		}
 		head("9mks5w", $$renderer, ($$renderer) => {
@@ -228,30 +436,53 @@ function LoginScreen($$renderer, $$props) {
 		});
 		$$renderer.push(`<main class="workstation svelte-9mks5w">`);
 		PowerOnLines($$renderer, {});
-		$$renderer.push(`<!----> <div class="interface svelte-9mks5w"${attr("inert", powering, true)}><header class="svelte-9mks5w">`);
-		WelcomeHeading($$renderer, {});
-		$$renderer.push(`<!----> <p class="svelte-9mks5w">Planetary Recovery Division</p></header> `);
+		$$renderer.push(`<!----> `);
+		$$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--> <div class="interface svelte-9mks5w"${attr("inert", powering, true)}>`);
+		if (!panel) {
+			$$renderer.push(`<!--[0--><header class="svelte-9mks5w">`);
+			WelcomeHeading($$renderer, {});
+			$$renderer.push(`<!----> <p class="svelte-9mks5w">Planetary Recovery Division</p></header>`);
+		} else $$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--> `);
 		if (!powered()) {
 			$$renderer.push(`<!--[0--><div class="power-control svelte-9mks5w">`);
 			PowerOnButton($$renderer, { onclick: powerOn });
-			$$renderer.push(`<!----></div>`);
-		} else if (showSystemHelp) {
-			$$renderer.push(`<!--[1--><div class="secondary-screen svelte-9mks5w">`);
-			SystemHelp($$renderer, { onBack: () => closePanel("help") });
-			$$renderer.push(`<!----></div>`);
-		} else if (showAccess) {
-			$$renderer.push(`<!--[2--><div class="secondary-screen svelte-9mks5w">`);
-			AccessPanel($$renderer, { onBack: () => closePanel("access") });
-			$$renderer.push(`<!----></div>`);
+			$$renderer.push(`<!----></div> `);
+			$$renderer.push(`<!--[0--><aside class="power-welcome svelte-9mks5w" aria-label="Mr. Planet's welcome">`);
+			AfterlightAnimation($$renderer, {
+				name: "talking",
+				alt: "Mr. Planet",
+				width: "100%"
+			});
+			$$renderer.push(`<!----> <p class="svelte-9mks5w">Welcome, Investigator. Power on to start your workstation.</p></aside>`);
+			$$renderer.push(`<!--]-->`);
+		} else if (panel) {
+			$$renderer.push(`<!--[1--><h1${attr_class("panel-title svelte-9mks5w", void 0, { "sliding": sliding })} id="panel-title" tabindex="-1"${attr_style("", {
+				"--title-row": titleRow,
+				"--panel-outline": `url("${button_outline_default}")`
+			})}>${escape_html(panels[panel].label)}</h1> `);
+			if (!sliding) {
+				$$renderer.push(`<!--[0--><section class="secondary-screen svelte-9mks5w" aria-labelledby="panel-title">`);
+				if (panel === "help") {
+					$$renderer.push("<!--[0-->");
+					SystemHelp($$renderer, { onBack: closePanel });
+				} else {
+					$$renderer.push("<!--[-1-->");
+					AccessPanel($$renderer, { onBack: closePanel });
+				}
+				$$renderer.push(`<!--]--></section>`);
+			} else $$renderer.push("<!--[-1-->");
+			$$renderer.push(`<!--]-->`);
 		} else {
 			$$renderer.push(`<!--[-1--><form${attr("aria-busy", loading)} class="svelte-9mks5w"><input id="username" aria-label="Investigator ID" placeholder="Enter investigator ID"${attr("value", username)} autocomplete="username" autocapitalize="none"${attr("spellcheck", false)}${attr("aria-invalid", void 0)}${attr("aria-describedby", void 0)} required="" class="svelte-9mks5w"/> <input id="access-code" type="password" aria-label="Access code" placeholder="Enter your access code"${attr("value", accessCode)} autocomplete="current-password"${attr("aria-invalid", void 0)}${attr("aria-describedby", void 0)} required="" class="svelte-9mks5w"/> `);
 			$$renderer.push("<!--[-1-->");
 			$$renderer.push(`<!--]--> <div class="actions svelte-9mks5w">`);
 			LogInButton($$renderer, { busy: loading });
 			$$renderer.push(`<!----> <div>`);
-			GetAccessButton($$renderer, { onclick: () => showAccess = true });
+			GetAccessButton($$renderer, { onclick: () => openPanel("access") });
 			$$renderer.push(`<!----></div> <div>`);
-			GetHelpButton($$renderer, { onclick: () => showSystemHelp = true });
+			GetHelpButton($$renderer, { onclick: () => openPanel("help") });
 			$$renderer.push(`<!----></div></div></form>`);
 		}
 		$$renderer.push(`<!--]--></div></main>`);

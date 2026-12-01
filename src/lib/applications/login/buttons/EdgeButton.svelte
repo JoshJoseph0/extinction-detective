@@ -12,7 +12,7 @@
 
 <style>
   .edge-button {
-    width: 100%;
+    width: min(100%, var(--panel-control-width, 100%));
     height: var(--action-height, 3.5rem);
   }
 
