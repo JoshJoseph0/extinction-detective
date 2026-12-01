@@ -3,7 +3,7 @@ import { betterAuth } from 'better-auth';
 import { mongodbAdapter } from '@better-auth/mongo-adapter';
 import { BETTER_AUTH_SECRET, BETTER_AUTH_URL } from '$app/env/private';
 //import database allready made
-import { client, db } from './mongodb';
+import { client, db } from './database/mongo-client';
 
 if (!BETTER_AUTH_SECRET) {
   throw new Error('Missing Better Auth secret');

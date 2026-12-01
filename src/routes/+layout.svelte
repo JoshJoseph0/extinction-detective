@@ -1,6 +1,7 @@
 <script>
-  import "../boot.css";
-  import "../desktop.css";
+  import "#lib/design-system/tokens.css";
+  import "#lib/applications/login/boot-window.css";
+  import "#lib/design-system/base.css";
 
   import "@fontsource/vt323";
   import "@fontsource/pixelify-sans";

@@ -6,6 +6,12 @@
 	"/api/test-db": [
 		"src/routes/api/test-db/+server.ts"
 	],
+<<<<<<< HEAD
+=======
+	"/desktop": [
+		"src/routes/desktop/+page.server.ts"
+	],
+>>>>>>> 6e4e9c623a9100575efa47bcbae19e323ed391fb
 	"/login": [],
 	"/terminal": [
 		"src/routes/terminal/+page.server.ts"

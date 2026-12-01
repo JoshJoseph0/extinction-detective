@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { db } from '../../../lib/server/mongodb';
+import { db } from '../../../lib/server/database/mongo-client';
 
 export async function GET() {
     try {

@@ -1,6 +1,6 @@
 {
   ".svelte-kit/generated/build/client-optimized/app.js": {
-    "file": "_app/immutable/entry/app.Cs9aAZxA.js",
+    "file": "_app/immutable/entry/app.Ba3Vdu5g.js",
     "name": "entry/app",
     "src": ".svelte-kit/generated/build/client-optimized/app.js",
     "isEntry": true,
@@ -12,19 +12,21 @@
       ".svelte-kit/generated/build/client-optimized/nodes/1.js",
       ".svelte-kit/generated/build/client-optimized/nodes/2.js",
       ".svelte-kit/generated/build/client-optimized/nodes/3.js",
+      ".svelte-kit/generated/build/client-optimized/nodes/4.js",
+      ".svelte-kit/generated/build/client-optimized/nodes/5.js",
       ".svelte-kit/generated/build/shared/error-template.js"
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/0.js": {
-    "file": "_app/immutable/nodes/0.CaZZox1X.js",
+    "file": "_app/immutable/nodes/0.BFz2Bjox.js",
     "name": "nodes/0",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/0.js",
     "isEntry": true,
     "imports": [
-      "_BzChk40j.js"
+      "_Bp97ZbgB.js"
     ],
     "css": [
-      "_app/immutable/assets/0.B4I0HXNm.css"
+      "_app/immutable/assets/0.DB8_lR7p.css"
     ],
     "assets": [
       "_app/immutable/assets/vt323-vietnamese-400-normal.D0VnvwZ9.woff2",
@@ -51,78 +53,241 @@
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/1.js": {
-    "file": "_app/immutable/nodes/1.DNeyIsrJ.js",
+    "file": "_app/immutable/nodes/1.BLeIX49k.js",
     "name": "nodes/1",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/1.js",
     "isEntry": true,
     "imports": [
-      "_BzChk40j.js",
-      "_ChS_R0Mi.js"
+      "_Bp97ZbgB.js",
+      "_BIqjAj8n.js"
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/2.js": {
-    "file": "_app/immutable/nodes/2.C3jvoRbY.js",
+    "file": "_app/immutable/nodes/2.A4185b4X.js",
     "name": "nodes/2",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/2.js",
     "isEntry": true,
     "imports": [
-      "_BzChk40j.js",
-      "_BuIbfmhE.js",
-      "_ChS_R0Mi.js",
-      "_CgQmzTEN.js"
-    ],
-    "css": [
-      "_app/immutable/assets/2.Cfx_vwzL.css"
+      "_Bp97ZbgB.js",
+      "_DVXX5ZXK.js"
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/3.js": {
-    "file": "_app/immutable/nodes/3.DHu3mR2l.js",
+    "file": "_app/immutable/nodes/3.BDQEJLDd.js",
     "name": "nodes/3",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/3.js",
     "isEntry": true,
     "imports": [
-      "_BzChk40j.js",
+      "_Bp97ZbgB.js",
       "_CgQmzTEN.js",
-      "_BuIbfmhE.js"
+      "_NiD59vjM.js"
     ],
     "css": [
-      "_app/immutable/assets/3.DA1EEZRp.css"
+      "_app/immutable/assets/3.Lx0ATGQB.css"
+    ],
+    "assets": [
+      "_app/immutable/assets/desktop-background.CX90DHwl.svg"
     ]
   },
+  ".svelte-kit/generated/build/client-optimized/nodes/4.js": {
+    "file": "_app/immutable/nodes/4.BPP6dcjn.js",
+    "name": "nodes/4",
+    "src": ".svelte-kit/generated/build/client-optimized/nodes/4.js",
+    "isEntry": true,
+    "imports": [
+      "_Bp97ZbgB.js",
+      "_DVXX5ZXK.js"
+    ]
+  },
+  ".svelte-kit/generated/build/client-optimized/nodes/5.js": {
+    "file": "_app/immutable/chunks/BvRk9kiK.js",
+    "name": "5",
+    "src": ".svelte-kit/generated/build/client-optimized/nodes/5.js",
+    "isDynamicEntry": true
+  },
   ".svelte-kit/generated/build/shared/error-template.js": {
-    "file": "_app/immutable/chunks/Beqi9dRN.js",
+    "file": "_app/immutable/chunks/BL_0-yc1.js",
     "name": "error-template",
     "src": ".svelte-kit/generated/build/shared/error-template.js",
     "isDynamicEntry": true
   },
-  "_BuIbfmhE.js": {
-    "file": "_app/immutable/chunks/BuIbfmhE.js",
-    "name": "navigation",
+  "_-S70IzBZ.js": {
+    "file": "_app/immutable/chunks/-S70IzBZ.js",
+    "name": "getTexelRangeRects",
     "imports": [
-      "node_modules/@sveltejs/kit/src/runtime/client/payload.js",
-      "_BzChk40j.js",
-      "_ChS_R0Mi.js"
+      "_iguueMr9.js",
+      "_B7PPHfLP.js",
+      "_B_z3aAg1.js"
     ]
   },
-  "_BzChk40j.js": {
-    "file": "_app/immutable/chunks/BzChk40j.js",
+  "_-pUuZiyh.js": {
+    "file": "_app/immutable/chunks/-pUuZiyh.js",
+    "name": "init",
+    "imports": [
+      "_iguueMr9.js",
+      "node_modules/pixi.js/lib/index.mjs"
+    ]
+  },
+  "_773XgN-U.js": {
+    "file": "_app/immutable/chunks/773XgN-U.js",
+    "name": "Cache",
+    "imports": [
+      "_iguueMr9.js"
+    ]
+  },
+  "_B4tTw30o.js": {
+    "file": "_app/immutable/chunks/B4tTw30o.js",
+    "name": "Filter",
+    "imports": [
+      "_iguueMr9.js"
+    ]
+  },
+  "_B7PPHfLP.js": {
+    "file": "_app/immutable/chunks/B7PPHfLP.js",
+    "name": "RenderTargetSystem",
+    "imports": [
+      "_iguueMr9.js",
+      "_B4tTw30o.js",
+      "_B_z3aAg1.js"
+    ]
+  },
+  "_BIqjAj8n.js": {
+    "file": "_app/immutable/chunks/BIqjAj8n.js",
+    "name": "client.svelte",
+    "imports": [
+      "_Bp97ZbgB.js",
+      "node_modules/@sveltejs/kit/src/runtime/client/payload.js"
+    ]
+  },
+  "_BSckM5vi.js": {
+    "file": "_app/immutable/chunks/BSckM5vi.js",
+    "name": "canvasUtils",
+    "imports": [
+      "_iguueMr9.js"
+    ]
+  },
+  "_B_z3aAg1.js": {
+    "file": "_app/immutable/chunks/B_z3aAg1.js",
+    "name": "GCManagedHash",
+    "imports": [
+      "_iguueMr9.js"
+    ]
+  },
+  "_Bp97ZbgB.js": {
+    "file": "_app/immutable/chunks/Bp97ZbgB.js",
     "name": "client"
+  },
+  "_Bra3SrLo.js": {
+    "file": "_app/immutable/chunks/Bra3SrLo.js",
+    "name": "GraphicsContext",
+    "imports": [
+      "_iguueMr9.js",
+      "_B_z3aAg1.js",
+      "_C7STqor4.js",
+      "_BSckM5vi.js"
+    ]
+  },
+  "_C7STqor4.js": {
+    "file": "_app/immutable/chunks/C7STqor4.js",
+    "name": "getTextureBatchBindGroup",
+    "imports": [
+      "_iguueMr9.js"
+    ]
   },
   "_CgQmzTEN.js": {
     "file": "_app/immutable/chunks/CgQmzTEN.js",
     "name": "auth-client"
   },
-  "_ChS_R0Mi.js": {
-    "file": "_app/immutable/chunks/ChS_R0Mi.js",
-    "name": "client.svelte",
-    "imports": [
-      "_BzChk40j.js",
-      "node_modules/@sveltejs/kit/src/runtime/client/payload.js"
-    ]
-  },
   "_DUTjbZNf.js": {
     "file": "_app/immutable/chunks/DUTjbZNf.js",
     "name": "preload-helper"
+  },
+  "_DVXX5ZXK.js": {
+    "file": "_app/immutable/chunks/DVXX5ZXK.js",
+    "name": "LoginScreen",
+    "imports": [
+      "_Bp97ZbgB.js",
+      "_NiD59vjM.js",
+      "_BIqjAj8n.js",
+      "_CgQmzTEN.js",
+      "_DUTjbZNf.js"
+    ],
+    "dynamicImports": [
+      "node_modules/pixi.js/lib/index.mjs",
+      "node_modules/gsap/index.js"
+    ],
+    "css": [
+      "_app/immutable/assets/LoginScreen.DTJBuMhL.css"
+    ],
+    "assets": [
+      "_app/immutable/assets/access-denied-still.COc_F663.svg",
+      "_app/immutable/assets/access-denied.DKzqzkUn.svg",
+      "_app/immutable/assets/celebration-still.B7OVNPdA.svg",
+      "_app/immutable/assets/celebration.CH87z8qs.svg",
+      "_app/immutable/assets/fake-reassurance-still.C2mcRqa-.svg",
+      "_app/immutable/assets/fake-reassurance.B0VR_Isf.svg",
+      "_app/immutable/assets/hiding-evidence-still.xSoScc-S.svg",
+      "_app/immutable/assets/hiding-evidence.D6yQeTgR.svg",
+      "_app/immutable/assets/idle-still.DJhJ_8ZG.svg",
+      "_app/immutable/assets/idle.BHWs4I5v.svg",
+      "_app/immutable/assets/legacy-attention-still.WPMqWy1P.svg",
+      "_app/immutable/assets/legacy-attention.uC5TEYYj.svg",
+      "_app/immutable/assets/legacy-celebration-still.DGRiXSmw.svg",
+      "_app/immutable/assets/legacy-celebration.BLNbOT8i.svg",
+      "_app/immutable/assets/legacy-idle-still.D580Gf-M.svg",
+      "_app/immutable/assets/legacy-idle.S3EnGC1P.svg",
+      "_app/immutable/assets/legacy-nervous-still.D1UmE3ko.svg",
+      "_app/immutable/assets/legacy-nervous.v4ZjlFud.svg",
+      "_app/immutable/assets/legacy-system-glitch-still.DlG_BdH1.svg",
+      "_app/immutable/assets/legacy-system-glitch.DAKTjMNl.svg",
+      "_app/immutable/assets/loading-full-turn-still.CjWrqZ0D.svg",
+      "_app/immutable/assets/loading-full-turn.CLDAN-ta.svg",
+      "_app/immutable/assets/loading-wordmark-still.DqWkQixN.svg",
+      "_app/immutable/assets/loading-wordmark.fywpNRs6.svg",
+      "_app/immutable/assets/planet-front.2T1UCrBv.svg",
+      "_app/immutable/assets/planet-rear.BfKMO8b-.svg",
+      "_app/immutable/assets/planet-spin-still.DnqAMUQQ.svg",
+      "_app/immutable/assets/planet-spin.Dp0UbGWR.svg",
+      "_app/immutable/assets/pointing-still.C03BanwY.svg",
+      "_app/immutable/assets/pointing.6JxJDyj0.svg",
+      "_app/immutable/assets/reading-clipboard-still.DiothTLI.svg",
+      "_app/immutable/assets/reading-clipboard.BHn4MoIn.svg",
+      "_app/immutable/assets/searching-still.tQ4r7F1V.svg",
+      "_app/immutable/assets/searching.c6z1qBR0.svg",
+      "_app/immutable/assets/silent-stare-still.B8d3N0rK.svg",
+      "_app/immutable/assets/silent-stare.BO7--oOQ.svg",
+      "_app/immutable/assets/suspicious-glance-still.DllQu-RD.svg",
+      "_app/immutable/assets/suspicious-glance.CQ5cGT3F.svg",
+      "_app/immutable/assets/system-glitch-still.YMncj_03.svg",
+      "_app/immutable/assets/system-glitch.DdBxZrHj.svg",
+      "_app/immutable/assets/talking-still.Dv5L0iPc.svg",
+      "_app/immutable/assets/talking.D2wSxnED.svg",
+      "_app/immutable/assets/thinking-still.CMYwzAKL.svg",
+      "_app/immutable/assets/thinking.B9IlYVDh.svg",
+      "_app/immutable/assets/thumbs-down-still.GFSX9kGy.svg",
+      "_app/immutable/assets/thumbs-down.DLcf4ovD.svg",
+      "_app/immutable/assets/warning-still.Dsxs4qF-.svg",
+      "_app/immutable/assets/warning.BDCMQKmr.svg",
+      "_app/immutable/assets/welcome-wave-still.BHN_N8Xk.svg",
+      "_app/immutable/assets/welcome-wave.JEcfoxYW.svg"
+    ]
+  },
+  "_LoginScreen.DTJBuMhL.css": {
+    "file": "_app/immutable/assets/LoginScreen.DTJBuMhL.css",
+    "src": "_LoginScreen.DTJBuMhL.css"
+  },
+  "_NiD59vjM.js": {
+    "file": "_app/immutable/chunks/NiD59vjM.js",
+    "name": "navigation",
+    "imports": [
+      "node_modules/@sveltejs/kit/src/runtime/client/payload.js",
+      "_Bp97ZbgB.js",
+      "_BIqjAj8n.js"
+    ]
+  },
+  "_iguueMr9.js": {
+    "file": "_app/immutable/chunks/iguueMr9.js",
+    "name": "Geometry"
   },
   "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-400-normal.woff": {
     "file": "_app/immutable/assets/ibm-plex-mono-cyrillic-400-normal.CEL4l2ZJ.woff",
@@ -209,16 +374,16 @@
     "src": "node_modules/@fontsource/vt323/files/vt323-vietnamese-400-normal.woff2"
   },
   "node_modules/@sveltejs/kit/src/runtime/client/client-entry.js": {
-    "file": "_app/immutable/chunks/BtKn20Ot.js",
+    "file": "_app/immutable/chunks/Bp9sAnSK.js",
     "name": "client-entry",
     "src": "node_modules/@sveltejs/kit/src/runtime/client/client-entry.js",
     "isDynamicEntry": true,
     "imports": [
-      "_BuIbfmhE.js"
+      "_NiD59vjM.js"
     ]
   },
   "node_modules/@sveltejs/kit/src/runtime/client/entry.js": {
-    "file": "_app/immutable/entry/start.BwYbqDS7.js",
+    "file": "_app/immutable/entry/start.D2RS9e0q.js",
     "name": "entry/start",
     "src": "node_modules/@sveltejs/kit/src/runtime/client/entry.js",
     "isEntry": true,
@@ -235,5 +400,299 @@
     "name": "entry/payload",
     "src": "node_modules/@sveltejs/kit/src/runtime/client/payload.js",
     "isEntry": true
+  },
+  "node_modules/gsap/index.js": {
+    "file": "_app/immutable/chunks/C2W12wA9.js",
+    "name": "gsap",
+    "src": "node_modules/gsap/index.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/pixi.js/lib/environment-browser/browserAll.mjs": {
+    "file": "_app/immutable/chunks/EcaOCRf2.js",
+    "name": "browserAll",
+    "src": "node_modules/pixi.js/lib/environment-browser/browserAll.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_iguueMr9.js",
+      "_B4tTw30o.js",
+      "node_modules/pixi.js/lib/index.mjs",
+      "_-pUuZiyh.js"
+    ]
+  },
+  "node_modules/pixi.js/lib/environment-webworker/webworkerAll.mjs": {
+    "file": "_app/immutable/chunks/Bth_MclP.js",
+    "name": "webworkerAll",
+    "src": "node_modules/pixi.js/lib/environment-webworker/webworkerAll.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/pixi.js/lib/index.mjs",
+      "_-pUuZiyh.js"
+    ]
+  },
+  "node_modules/pixi.js/lib/index.mjs": {
+    "file": "_app/immutable/chunks/BoQJe3J_.js",
+    "name": "lib",
+    "src": "node_modules/pixi.js/lib/index.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_iguueMr9.js",
+      "_DUTjbZNf.js",
+      "_B4tTw30o.js",
+      "_BSckM5vi.js",
+      "_773XgN-U.js",
+      "_B7PPHfLP.js",
+      "_Bra3SrLo.js",
+      "_B_z3aAg1.js",
+      "_-S70IzBZ.js",
+      "_C7STqor4.js"
+    ],
+    "dynamicImports": [
+      "node_modules/pixi.js/lib/environment-browser/browserAll.mjs",
+      "node_modules/pixi.js/lib/environment-webworker/webworkerAll.mjs",
+      "node_modules/pixi.js/lib/rendering/renderers/gpu/WebGPURenderer.mjs",
+      "node_modules/pixi.js/lib/rendering/renderers/gl/WebGLRenderer.mjs",
+      "node_modules/pixi.js/lib/rendering/renderers/canvas/CanvasRenderer.mjs",
+      "node_modules/pixi.js/lib/scene/text-bitmap/BitmapFont.mjs"
+    ]
+  },
+  "node_modules/pixi.js/lib/rendering/renderers/canvas/CanvasRenderer.mjs": {
+    "file": "_app/immutable/chunks/lgnBIyhS.js",
+    "name": "CanvasRenderer",
+    "src": "node_modules/pixi.js/lib/rendering/renderers/canvas/CanvasRenderer.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/pixi.js/lib/index.mjs"
+    ]
+  },
+  "node_modules/pixi.js/lib/rendering/renderers/gl/WebGLRenderer.mjs": {
+    "file": "_app/immutable/chunks/COzDu3To.js",
+    "name": "WebGLRenderer",
+    "src": "node_modules/pixi.js/lib/rendering/renderers/gl/WebGLRenderer.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/pixi.js/lib/index.mjs"
+    ]
+  },
+  "node_modules/pixi.js/lib/rendering/renderers/gpu/WebGPURenderer.mjs": {
+    "file": "_app/immutable/chunks/CtWD9XJN.js",
+    "name": "WebGPURenderer",
+    "src": "node_modules/pixi.js/lib/rendering/renderers/gpu/WebGPURenderer.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/pixi.js/lib/index.mjs"
+    ]
+  },
+  "node_modules/pixi.js/lib/scene/text-bitmap/BitmapFont.mjs": {
+    "file": "_app/immutable/chunks/jxZGC__z.js",
+    "name": "BitmapFont",
+    "src": "node_modules/pixi.js/lib/scene/text-bitmap/BitmapFont.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/pixi.js/lib/index.mjs"
+    ]
+  },
+  "src/lib/assets/backgrounds/desktop-background.svg": {
+    "file": "_app/immutable/assets/desktop-background.CX90DHwl.svg",
+    "src": "src/lib/assets/backgrounds/desktop-background.svg"
+  },
+  "src/lib/assets/mr-planet/animations/access-denied-still.svg": {
+    "file": "_app/immutable/assets/access-denied-still.COc_F663.svg",
+    "src": "src/lib/assets/mr-planet/animations/access-denied-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/access-denied.svg": {
+    "file": "_app/immutable/assets/access-denied.DKzqzkUn.svg",
+    "src": "src/lib/assets/mr-planet/animations/access-denied.svg"
+  },
+  "src/lib/assets/mr-planet/animations/celebration-still.svg": {
+    "file": "_app/immutable/assets/celebration-still.B7OVNPdA.svg",
+    "src": "src/lib/assets/mr-planet/animations/celebration-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/celebration.svg": {
+    "file": "_app/immutable/assets/celebration.CH87z8qs.svg",
+    "src": "src/lib/assets/mr-planet/animations/celebration.svg"
+  },
+  "src/lib/assets/mr-planet/animations/fake-reassurance-still.svg": {
+    "file": "_app/immutable/assets/fake-reassurance-still.C2mcRqa-.svg",
+    "src": "src/lib/assets/mr-planet/animations/fake-reassurance-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/fake-reassurance.svg": {
+    "file": "_app/immutable/assets/fake-reassurance.B0VR_Isf.svg",
+    "src": "src/lib/assets/mr-planet/animations/fake-reassurance.svg"
+  },
+  "src/lib/assets/mr-planet/animations/hiding-evidence-still.svg": {
+    "file": "_app/immutable/assets/hiding-evidence-still.xSoScc-S.svg",
+    "src": "src/lib/assets/mr-planet/animations/hiding-evidence-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/hiding-evidence.svg": {
+    "file": "_app/immutable/assets/hiding-evidence.D6yQeTgR.svg",
+    "src": "src/lib/assets/mr-planet/animations/hiding-evidence.svg"
+  },
+  "src/lib/assets/mr-planet/animations/idle-still.svg": {
+    "file": "_app/immutable/assets/idle-still.DJhJ_8ZG.svg",
+    "src": "src/lib/assets/mr-planet/animations/idle-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/idle.svg": {
+    "file": "_app/immutable/assets/idle.BHWs4I5v.svg",
+    "src": "src/lib/assets/mr-planet/animations/idle.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-attention-still.svg": {
+    "file": "_app/immutable/assets/legacy-attention-still.WPMqWy1P.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-attention-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-attention.svg": {
+    "file": "_app/immutable/assets/legacy-attention.uC5TEYYj.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-attention.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-celebration-still.svg": {
+    "file": "_app/immutable/assets/legacy-celebration-still.DGRiXSmw.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-celebration-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-celebration.svg": {
+    "file": "_app/immutable/assets/legacy-celebration.BLNbOT8i.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-celebration.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-idle-still.svg": {
+    "file": "_app/immutable/assets/legacy-idle-still.D580Gf-M.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-idle-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-idle.svg": {
+    "file": "_app/immutable/assets/legacy-idle.S3EnGC1P.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-idle.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-nervous-still.svg": {
+    "file": "_app/immutable/assets/legacy-nervous-still.D1UmE3ko.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-nervous-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-nervous.svg": {
+    "file": "_app/immutable/assets/legacy-nervous.v4ZjlFud.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-nervous.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-system-glitch-still.svg": {
+    "file": "_app/immutable/assets/legacy-system-glitch-still.DlG_BdH1.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-system-glitch-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/legacy-system-glitch.svg": {
+    "file": "_app/immutable/assets/legacy-system-glitch.DAKTjMNl.svg",
+    "src": "src/lib/assets/mr-planet/animations/legacy-system-glitch.svg"
+  },
+  "src/lib/assets/mr-planet/animations/loading-full-turn-still.svg": {
+    "file": "_app/immutable/assets/loading-full-turn-still.CjWrqZ0D.svg",
+    "src": "src/lib/assets/mr-planet/animations/loading-full-turn-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/loading-full-turn.svg": {
+    "file": "_app/immutable/assets/loading-full-turn.CLDAN-ta.svg",
+    "src": "src/lib/assets/mr-planet/animations/loading-full-turn.svg"
+  },
+  "src/lib/assets/mr-planet/animations/loading-wordmark-still.svg": {
+    "file": "_app/immutable/assets/loading-wordmark-still.DqWkQixN.svg",
+    "src": "src/lib/assets/mr-planet/animations/loading-wordmark-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/loading-wordmark.svg": {
+    "file": "_app/immutable/assets/loading-wordmark.fywpNRs6.svg",
+    "src": "src/lib/assets/mr-planet/animations/loading-wordmark.svg"
+  },
+  "src/lib/assets/mr-planet/animations/planet-front.svg": {
+    "file": "_app/immutable/assets/planet-front.2T1UCrBv.svg",
+    "src": "src/lib/assets/mr-planet/animations/planet-front.svg"
+  },
+  "src/lib/assets/mr-planet/animations/planet-rear.svg": {
+    "file": "_app/immutable/assets/planet-rear.BfKMO8b-.svg",
+    "src": "src/lib/assets/mr-planet/animations/planet-rear.svg"
+  },
+  "src/lib/assets/mr-planet/animations/planet-spin-still.svg": {
+    "file": "_app/immutable/assets/planet-spin-still.DnqAMUQQ.svg",
+    "src": "src/lib/assets/mr-planet/animations/planet-spin-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/planet-spin.svg": {
+    "file": "_app/immutable/assets/planet-spin.Dp0UbGWR.svg",
+    "src": "src/lib/assets/mr-planet/animations/planet-spin.svg"
+  },
+  "src/lib/assets/mr-planet/animations/pointing-still.svg": {
+    "file": "_app/immutable/assets/pointing-still.C03BanwY.svg",
+    "src": "src/lib/assets/mr-planet/animations/pointing-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/pointing.svg": {
+    "file": "_app/immutable/assets/pointing.6JxJDyj0.svg",
+    "src": "src/lib/assets/mr-planet/animations/pointing.svg"
+  },
+  "src/lib/assets/mr-planet/animations/reading-clipboard-still.svg": {
+    "file": "_app/immutable/assets/reading-clipboard-still.DiothTLI.svg",
+    "src": "src/lib/assets/mr-planet/animations/reading-clipboard-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/reading-clipboard.svg": {
+    "file": "_app/immutable/assets/reading-clipboard.BHn4MoIn.svg",
+    "src": "src/lib/assets/mr-planet/animations/reading-clipboard.svg"
+  },
+  "src/lib/assets/mr-planet/animations/searching-still.svg": {
+    "file": "_app/immutable/assets/searching-still.tQ4r7F1V.svg",
+    "src": "src/lib/assets/mr-planet/animations/searching-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/searching.svg": {
+    "file": "_app/immutable/assets/searching.c6z1qBR0.svg",
+    "src": "src/lib/assets/mr-planet/animations/searching.svg"
+  },
+  "src/lib/assets/mr-planet/animations/silent-stare-still.svg": {
+    "file": "_app/immutable/assets/silent-stare-still.B8d3N0rK.svg",
+    "src": "src/lib/assets/mr-planet/animations/silent-stare-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/silent-stare.svg": {
+    "file": "_app/immutable/assets/silent-stare.BO7--oOQ.svg",
+    "src": "src/lib/assets/mr-planet/animations/silent-stare.svg"
+  },
+  "src/lib/assets/mr-planet/animations/suspicious-glance-still.svg": {
+    "file": "_app/immutable/assets/suspicious-glance-still.DllQu-RD.svg",
+    "src": "src/lib/assets/mr-planet/animations/suspicious-glance-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/suspicious-glance.svg": {
+    "file": "_app/immutable/assets/suspicious-glance.CQ5cGT3F.svg",
+    "src": "src/lib/assets/mr-planet/animations/suspicious-glance.svg"
+  },
+  "src/lib/assets/mr-planet/animations/system-glitch-still.svg": {
+    "file": "_app/immutable/assets/system-glitch-still.YMncj_03.svg",
+    "src": "src/lib/assets/mr-planet/animations/system-glitch-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/system-glitch.svg": {
+    "file": "_app/immutable/assets/system-glitch.DdBxZrHj.svg",
+    "src": "src/lib/assets/mr-planet/animations/system-glitch.svg"
+  },
+  "src/lib/assets/mr-planet/animations/talking-still.svg": {
+    "file": "_app/immutable/assets/talking-still.Dv5L0iPc.svg",
+    "src": "src/lib/assets/mr-planet/animations/talking-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/talking.svg": {
+    "file": "_app/immutable/assets/talking.D2wSxnED.svg",
+    "src": "src/lib/assets/mr-planet/animations/talking.svg"
+  },
+  "src/lib/assets/mr-planet/animations/thinking-still.svg": {
+    "file": "_app/immutable/assets/thinking-still.CMYwzAKL.svg",
+    "src": "src/lib/assets/mr-planet/animations/thinking-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/thinking.svg": {
+    "file": "_app/immutable/assets/thinking.B9IlYVDh.svg",
+    "src": "src/lib/assets/mr-planet/animations/thinking.svg"
+  },
+  "src/lib/assets/mr-planet/animations/thumbs-down-still.svg": {
+    "file": "_app/immutable/assets/thumbs-down-still.GFSX9kGy.svg",
+    "src": "src/lib/assets/mr-planet/animations/thumbs-down-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/thumbs-down.svg": {
+    "file": "_app/immutable/assets/thumbs-down.DLcf4ovD.svg",
+    "src": "src/lib/assets/mr-planet/animations/thumbs-down.svg"
+  },
+  "src/lib/assets/mr-planet/animations/warning-still.svg": {
+    "file": "_app/immutable/assets/warning-still.Dsxs4qF-.svg",
+    "src": "src/lib/assets/mr-planet/animations/warning-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/warning.svg": {
+    "file": "_app/immutable/assets/warning.BDCMQKmr.svg",
+    "src": "src/lib/assets/mr-planet/animations/warning.svg"
+  },
+  "src/lib/assets/mr-planet/animations/welcome-wave-still.svg": {
+    "file": "_app/immutable/assets/welcome-wave-still.BHN_N8Xk.svg",
+    "src": "src/lib/assets/mr-planet/animations/welcome-wave-still.svg"
+  },
+  "src/lib/assets/mr-planet/animations/welcome-wave.svg": {
+    "file": "_app/immutable/assets/welcome-wave.JEcfoxYW.svg",
+    "src": "src/lib/assets/mr-planet/animations/welcome-wave.svg"
   }
 }
