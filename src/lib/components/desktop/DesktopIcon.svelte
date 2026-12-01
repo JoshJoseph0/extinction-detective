@@ -3,22 +3,22 @@
     name,
     icon,
     onOpen,
+    description = "",
   }: {
     name: string;
     icon: string;
     onOpen: () => void;
+    description?: string;
   } = $props();
 </script>
 
-<button class="desktop-icon" onclick={onOpen}>
+<button type="button" class="desktop-icon" onclick={onOpen} title={description}>
   <img src={icon} alt="" />
-  <span>{name}</span>
+  <span class="name">{name}</span>
 </button>
 
 <style>
   .desktop-icon {
-    justify-content: space-between;
-
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -31,7 +31,12 @@
     cursor: pointer;
     border-radius: 8px;
   }
-
+  .desktop-icon:hover {
+    background-color: #192f48;
+  }
+  .name:hover {
+    background-color: #192f48;
+  }
   img {
     width: 48px;
     height: 48px;

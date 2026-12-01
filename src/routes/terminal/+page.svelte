@@ -6,16 +6,15 @@
 
   async function logout() {
     if (data.developmentPreview) {
-      await goto("/");
+      await goto("/login");
       return;
     }
     const { error } = await authClient.signOut();
 
-    if (!error) {
-      await goto("/");
-    }
+    if (error) throw new Error("Sign out failed");
+    await goto("/login");
   }
   let { data }: { data: PageData } = $props();
 </script>
 
-<Desktop userNumber={data.userNumber} />
+<Desktop userNumber={data.userNumber} onLogout={logout} />

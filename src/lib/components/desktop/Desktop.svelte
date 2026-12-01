@@ -1,6 +1,14 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import DesktopIcon from "./DesktopIcon.svelte";
-  let { userNumber } = $props();
+  import Start from "./start.svelte";
+  let {
+    userNumber,
+    onLogout,
+  }: {
+    userNumber: string;
+    onLogout: () => Promise<void>;
+  } = $props();
 
   //all the apps that the user needs are stored in a list here
   const apps = [
@@ -8,16 +16,43 @@
       id: "mail",
       name: "Mail",
       icon: "/images/icons/mail.svg",
+      purpose: "Assignments, company announcements, rewards and notifications.",
     },
     {
       id: "planet-scan",
       name: "Planet Scan",
       icon: "/images/icons/planet-scan.svg",
+      purpose: "Explore the planet, cities and AI-generated 3D buildings.",
     },
     {
       id: "messaging",
-      name: "Survivor Messaging",
+      name: "Communications",
       icon: "/images/icons/comms.svg",
+      purpose: "Message survivors, researchers and other individuals.",
+    },
+    {
+      id: "notebook",
+      name: "Notebook",
+      icon: "/images/icons/notebook.svg",
+      purpose: "Record discoveries, write theories and connect evidence.",
+    },
+    {
+      id: "ethics-committee",
+      name: "Ethics Committee",
+      icon: "/images/icons/ethics-committee.svg",
+      purpose: "Discuss scientific discoveries and moral dilemmas with AI.",
+    },
+    {
+      id: "reporting-committee",
+      name: "Reporting Committee",
+      icon: "/images/icons/reporting-committee.svg",
+      purpose: "Report individuals, conversations or suspicious activity.",
+    },
+    {
+      id: "company-archives",
+      name: "Company Archives",
+      icon: "/images/icons/archives.svg",
+      purpose: "Read existing company documents and personalised AI-generated reports.",
     },
   ];
   //for hover effect and going onto the app
@@ -25,7 +60,22 @@
     console.log("Opening:", id);
   }
 
-  const now = new Date();
+  let now = $state<Date | null>(null);
+  const displayDate = $derived.by(() => {
+    if (!now) return null;
+    const date = new Date(now);
+    date.setFullYear(2192);
+    return date;
+  });
+
+  onMount(() => {
+    const updateClock = () => {
+      now = new Date();
+    };
+    updateClock();
+    const timer = window.setInterval(updateClock, 1000);
+    return () => window.clearInterval(timer);
+  });
 </script>
 
 <main class="desktop">
@@ -35,13 +85,25 @@
       <DesktopIcon
         name={app.name}
         icon={app.icon}
+        description={app.purpose}
         onOpen={() => openApp(app.id)}
       />
     {/each}
   </div>
   <footer>
-    <p><time datetime={now.toISOString()}>{now.toLocaleTimeString()}</time></p>
-    <p>{now.toLocaleDateString()}</p>
+    <Start {onLogout} onSettings={() => openApp("system-settings")} />
+    <div id="datetime">
+      <p>
+        <time datetime={now?.toISOString()}
+          >{now?.toLocaleTimeString("en-GB") ?? "--:--:--"}</time
+        >
+      </p>
+      <p>
+        <time datetime={displayDate?.toISOString()}
+          >{displayDate?.toLocaleDateString("en-GB") ?? "--/--/2192"}</time
+        >
+      </p>
+    </div>
   </footer>
 </main>
 
@@ -74,6 +136,11 @@
     padding: 8px 12px;
     background-color: #b1b1af;
     color: #172030;
+  }
+
+  #datetime {
+    display: flex;
+    gap: 3rem;
   }
   .desktop-icons {
     display: grid;
