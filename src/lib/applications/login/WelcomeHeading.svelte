@@ -21,15 +21,15 @@
 
   .feeds {
     position: absolute;
-    top: 0.05em;
-    left: 0;
-    width: 2.213em;
+    top: 0.02em;
+    left: 0.001em;
+    width: 2.19em;
     display: grid;
     gap: 0.1em;
   }
 
   i {
-    height: 0.233em;
+    height: 0.24em;
     background: var(--afterlight-cream);
   }
 

@@ -18,4 +18,4 @@
   let { data }: { data: PageData } = $props();
 </script>
 
-<Desktop userNumber={data.userNumber} />
+<Desktop userNumber={data.userNumber} onSignOut={logout} />
