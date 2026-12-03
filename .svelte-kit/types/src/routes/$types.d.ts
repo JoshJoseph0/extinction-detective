@@ -14,11 +14,7 @@ type OptionalUnion<U extends Record<string, any>, A extends keyof U = U extends 
 export type Snapshot<T = any> = Kit.Snapshot<T>;
 export type ErrorProps = { error: App.Error };
 type PageParentData = EnsureDefined<LayoutData>;
-<<<<<<< HEAD
-type LayoutRouteId = RouteId | "/" | "/login" | "/terminal" | null
-=======
 type LayoutRouteId = RouteId | "/" | "/desktop" | "/login" | "/terminal" | null
->>>>>>> 6e4e9c623a9100575efa47bcbae19e323ed391fb
 type LayoutParams = RouteParams & {  }
 type LayoutParentData = EnsureDefined<{}>;
 

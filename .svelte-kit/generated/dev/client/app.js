@@ -5,26 +5,17 @@ export const nodes = [
 	() => import('./nodes/1'),
 	() => import('./nodes/2'),
 	() => import('./nodes/3'),
-<<<<<<< HEAD
-	() => import('./nodes/4')
-=======
 	() => import('./nodes/4'),
 	() => import('./nodes/5')
->>>>>>> 6e4e9c623a9100575efa47bcbae19e323ed391fb
 ];
 
 export const server_loads = [];
 
 export const dictionary = {
 		"/": [2],
-<<<<<<< HEAD
-		"/login": [3],
-		"/terminal": [~4]
-=======
 		"/desktop": [~3],
 		"/login": [4],
 		"/terminal": [~5]
->>>>>>> 6e4e9c623a9100575efa47bcbae19e323ed391fb
 	};
 
 export const hooks = {
