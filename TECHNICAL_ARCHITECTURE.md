@@ -46,7 +46,14 @@ Major scientific discoveries, narrative events and ethical dilemmas will be manu
 
 ## 3. UI/UX Design Considerations
 
-https://www.figma.com/board/pfxQRvWdtvUnQxbYjKzU7Z/Creative-Web?node-id=0-1&t=JL82tUVCcYs2wFmB-1
+**Figma project files**
+
+- [Creative Web research board](https://www.figma.com/board/pfxQRvWdtvUnQxbYjKzU7Z/Creative-Web?node-id=0-1) — Research, initial ideas and project development.
+- [Creative Web design system](https://www.figma.com/design/zXypEWVyOQI4i2BfijFLby?node-id=0-1) — Interface, grid, typography and components.
+- [Afterlight startup designs](https://www.figma.com/design/zXypEWVyOQI4i2BfijFLby?node-id=30-232) — Power-on and login sequence.
+- [Afterlight user journey](https://www.figma.com/design/zXypEWVyOQI4i2BfijFLby?node-id=34-403) — Investigation flow and application screens.
+- [Afterlight Brand Assets](https://www.figma.com/design/Wvoxt70yUR7bYFchQ0bLEo?node-id=0-1) — Logos, mascot and Mr Planet animations.
+- [Planet Design](https://www.figma.com/design/MnbImSx6Za60jgWh0xLfu0/Planet-Design?node-id=0-1) — Planet poster and visual development.
 
 The UI/UX design of Afterlight is greatly influenced by retro-futurism, particularly the idea of how people from the past imagined life to be like in our present or even further into the future.
 
