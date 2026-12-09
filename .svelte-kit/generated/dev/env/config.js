@@ -21,7 +21,9 @@ export function set_env(env) {
 	dynamic_private_env.BETTER_AUTH_SECRET = BETTER_AUTH_SECRET;
 	const BETTER_AUTH_URL = validate(variables, env.BETTER_AUTH_URL, "BETTER_AUTH_URL", issues);
 	dynamic_private_env.BETTER_AUTH_URL = BETTER_AUTH_URL;
+	const OPENROUTER_API_KEY = validate(variables, env.OPENROUTER_API_KEY, "OPENROUTER_API_KEY", issues);
+	dynamic_private_env.OPENROUTER_API_KEY = OPENROUTER_API_KEY;
 	handle_issues(issues);
 }
 
-set_env({MONGODB_URI:"mongodb+srv://joshjoseph24_db_user:m8VvvXK2GFXwEXsV@cluster0.yhxfywy.mongodb.net/afterlight?retryWrites=true&w=majority",BETTER_AUTH_SECRET:"e9a56dca06312998c5f21031dc152c830ddf1e61c7ca4ad36b4ab2cbebe7eb56",BETTER_AUTH_URL:"http://localhost:5173"});
+set_env({MONGODB_URI:"mongodb+srv://joshjoseph24_db_user:m8VvvXK2GFXwEXsV@cluster0.yhxfywy.mongodb.net/afterlight?retryWrites=true&w=majority",BETTER_AUTH_SECRET:"e9a56dca06312998c5f21031dc152c830ddf1e61c7ca4ad36b4ab2cbebe7eb56",BETTER_AUTH_URL:"http://localhost:5173",OPENROUTER_API_KEY:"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"});

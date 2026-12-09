@@ -1,16 +1,29 @@
 import { json } from '@sveltejs/kit';
-import { db } from '../../../lib/server/database/mongo-client';
+import { dev } from '$app/env';
+import { generateReply } from '#lib/server/ai/dialogue.ts';
 
 export async function GET() {
-    try {
-        await db.command({ ping: 1 });
 
-        return json({
-            connected: true
-        });
-    } catch {
-        return json({
-            connected: false
-        }, { status: 500 });
+    if (!dev) {
+        return json({ error: 'Not found' }, { status: 404 });
+    }
+
+    try {
+
+        const reply = await generateReply(
+            'What is my job as an investigator?'
+        );
+
+        return json({ reply });
+
+    } catch (error) {
+
+        console.error(error);
+
+        return json(
+            { error: 'AI request failed' },
+            { status: 500 }
+        );
+
     }
 }
