@@ -24,6 +24,8 @@ button{
     align-items: center;
     gap: 1.5625cqw;
     width: 100%;
+    min-height: var(--desktop-icon-min-height, 0);
+    padding-right: 1rem;
     overflow: hidden;
     border: clamp(2px, 0.55cqh, 6px) solid var(--afterlight-teal);
     border-left: 0;

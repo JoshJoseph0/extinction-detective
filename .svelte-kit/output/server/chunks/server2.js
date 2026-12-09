@@ -1346,6 +1346,6 @@ function derived(fn) {
 		return updated_value;
 	};
 }
-export { derived as a, render as c, attr as d, noop as f, bind_props as i, spread_props as l, attr_style as n, ensure_array_like as o, escape_html as p, attributes as r, head as s, attr_class as t, getContext as u };
+export { derived as a, render as c, attr as d, clsx as f, bind_props as i, spread_props as l, escape_html as m, attr_style as n, ensure_array_like as o, noop as p, attributes as r, head as s, attr_class as t, getContext as u };
 
 //# sourceMappingURL=server2.js.map

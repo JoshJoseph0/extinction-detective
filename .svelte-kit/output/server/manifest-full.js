@@ -7,9 +7,9 @@ function __memo(fn) {
 return {
 	app_dir: "_app",
 	app_path: "_app",
-	assets: new Set(["audio/boot/welcome-investigator.mp3","fonts/.gitkeep","models/.gitkeep","robots.txt"]),
-	mime_types: {".mp3":"audio/mpeg",".txt":"text/plain"},
-	client: {start:"_app/immutable/entry/start.D2RS9e0q.js",app:"_app/immutable/entry/app.Ba3Vdu5g.js",imports:["_app/immutable/entry/start.D2RS9e0q.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/DUTjbZNf.js","_app/immutable/chunks/Bp9sAnSK.js","_app/immutable/chunks/NiD59vjM.js","_app/immutable/chunks/Bp97ZbgB.js","_app/immutable/chunks/BIqjAj8n.js","_app/immutable/entry/app.Ba3Vdu5g.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+	assets: new Set(["audio/boot/welcome-investigator.mp3","fonts/.gitkeep","fonts/Afterlight-Display.woff2","models/.gitkeep","robots.txt"]),
+	mime_types: {".mp3":"audio/mpeg",".woff2":"font/woff2",".txt":"text/plain"},
+	client: {start:"_app/immutable/entry/start.ByKRmjt3.js",app:"_app/immutable/entry/app.D46u_9KU.js",imports:["_app/immutable/entry/start.ByKRmjt3.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/DUTjbZNf.js","_app/immutable/chunks/CCaGpTNQ.js","_app/immutable/chunks/Csux9qGd.js","_app/immutable/chunks/BZh3cCQy.js","_app/immutable/chunks/CYP_QwWr.js","_app/immutable/entry/app.D46u_9KU.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 	
 	nodes: [
 		__memo(() => import('./nodes/0.js')),

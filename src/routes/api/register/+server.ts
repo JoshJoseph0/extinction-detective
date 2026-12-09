@@ -18,7 +18,7 @@ export const POST: RequestHandler = async ({ request }) => {
         typeof body.email === 'string'
             ? body.email.trim().toLowerCase()
             : '';
-
+//this makes sure the email can be used, if it is not valid it will return an error
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(realEmail)) {
         return json({
             success: false,
@@ -31,14 +31,14 @@ export const POST: RequestHandler = async ({ request }) => {
         { realEmail },
         { projection: { _id: 1 } }
     );
-
+//this makes sure the email is not already in use, if it is it will return an error
     if (existingUser) {
         return json({
             success: false,
             error: 'An account already exists with this email'
         }, { status: 409 });
     }
-
+//this imports the auth i made earlier in the day, god it was hard to do though
     const { auth } = await import('../../../lib/server/auth');
 
     const counters = db.collection<{
@@ -79,6 +79,7 @@ export const POST: RequestHandler = async ({ request }) => {
         password: accessCode
     }
 });
+//this inserts the new user into the database, with all the information needed
 await investigators.insertOne({
     authUserId: registeredUser.user.id,
     realEmail,

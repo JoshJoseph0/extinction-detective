@@ -714,7 +714,8 @@ function createAuthClient(options) {
 		$store
 	}, $fetch, pluginPathMethods, pluginsAtoms, atomListeners);
 }
-createAuthClient();
-export {};
+// src/lib/auth-client.ts
+var authClient = createAuthClient();
+export { authClient as t };
 
 //# sourceMappingURL=auth-client.js.map

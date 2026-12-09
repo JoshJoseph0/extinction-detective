@@ -1,7 +1,9 @@
 <script lang="ts">
+  //imports
   import { onMount } from "svelte";
   import DesktopIcon from "./DesktopIcon.svelte";
-  import Start from "./start.svelte";
+  import Start from "#lib/applications/desktop/start.svelte";
+  //this is the props that are passed to the desktop component, which are the user number and the onLogout function
   let {
     userNumber,
     onLogout,
@@ -52,7 +54,8 @@
       id: "company-archives",
       name: "Company Archives",
       icon: "/images/icons/archives.svg",
-      purpose: "Read existing company documents and personalised AI-generated reports.",
+      purpose:
+        "Read existing company documents and personalised AI-generated reports.",
     },
   ];
   //for hover effect and going onto the app
@@ -78,6 +81,9 @@
   });
 </script>
 
+*this protects from unauthorized access to the desktop, and makes sure the user
+is logged in before they can access the desktop*
+
 <main class="desktop">
   <header></header>
   <div class="desktop-icons">
@@ -91,17 +97,19 @@
     {/each}
   </div>
   <footer>
+    //this is the start menu, which has the onLogout function and the onSettings
+    function, which opens the system settings app
     <Start {onLogout} onSettings={() => openApp("system-settings")} />
     <div id="datetime">
       <p>
-        <time datetime={now?.toISOString()}
-          >{now?.toLocaleTimeString("en-GB") ?? "--:--:--"}</time
-        >
+        <time datetime={now?.toISOString()}>
+          {now?.toLocaleTimeString("en-GB") ?? "--:--:--"}
+        </time>
       </p>
       <p>
-        <time datetime={displayDate?.toISOString()}
-          >{displayDate?.toLocaleDateString("en-GB") ?? "--/--/2192"}</time
-        >
+        <time datetime={displayDate?.toISOString()}>
+          {displayDate?.toLocaleDateString("en-GB") ?? "--/--/2192"}
+        </time>
       </p>
     </div>
   </footer>

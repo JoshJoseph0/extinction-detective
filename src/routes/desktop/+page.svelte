@@ -17,8 +17,4 @@
   let { data }: { data: PageData } = $props();
 </script>
 
-<<<<<<< HEAD:src/routes/terminal/+page.svelte
-<Desktop userNumber={data.userNumber} onLogout={logout} />
-=======
 <Desktop userNumber={data.userNumber} onSignOut={logout} />
->>>>>>> 6e4e9c623a9100575efa47bcbae19e323ed391fb:src/routes/desktop/+page.svelte
