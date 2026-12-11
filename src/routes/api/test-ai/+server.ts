@@ -41,7 +41,11 @@ export const GET: RequestHandler = async ({ url }) => {
         console.error('AI request failed:', error instanceof Error ? error.message : 'Unknown error');
 
         return json(
-            { error: 'Request failed' },
+            {
+                error: error instanceof Error
+                    ? error.message
+                    : 'Unknown error'
+            },
             { status: 500 }
         );
 

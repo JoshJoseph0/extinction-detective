@@ -3,6 +3,7 @@
 import { db } from '../database/mongo-client';
 import { generateReply } from './dialogue';
 import { findMatchingQuestion, verifyQuestionMatch } from './verification';
+import { WORLD_VERSION } from './knowledge';
 //this defines what i want to store in the database
 type SharedQuestion = {
     _id: string;
@@ -22,8 +23,8 @@ type SharedQuestion = {
 const questions = db.collection<SharedQuestion>(
     'sharedQuestions'
 );
-
-const MEMORY_PREFIX = 'dev:recovery:v1:';
+//memery based on world version, this is so that if the world knowledge changes the memory will be reset and the AI will generate new answers based on the new world knowledge
+const MEMORY_PREFIX = `dev:recovery:v${WORLD_VERSION}:`;
 //access to mongodb
 
 //this functions makes sure the same question done in diffrent ways is stored as the same question 
@@ -43,9 +44,9 @@ async function findSimilarQuestions(
 ) {
     //DeepSeek selects a possible match from the stored questions.
     const stored = await questions.find({
-        _id: /^dev:recovery:v1:/,
+        _id: { $regex: `^${MEMORY_PREFIX}` },
         department: 'recovery',
-        worldVersion: 1,
+        worldVersion: WORLD_VERSION,
         canonicalId: { $exists: false }
     }).sort({ _id: 1 }).limit(101).toArray();
 //this is a limit to make sure the database does not get too big, this is a prototype so it is not meant to be used in production
@@ -126,7 +127,7 @@ export async function getRememberedReply(question: string) {
                         answer: candidate.item.answer,
                         canonicalId: candidate.item._id,
                         department: 'recovery',
-                        worldVersion: 1,
+                        worldVersion: WORLD_VERSION,
                         approved: false,
                         createdAt: new Date()
                     }
@@ -155,7 +156,15 @@ export async function getRememberedReply(question: string) {
     // STAGE 4: GENERATE A NEW ANSWER
 
     const answer = await generateReply(question);
-
+if (
+    answer.trim().toLowerCase() ===
+    'information currently unavailable.'
+) {
+    return {
+        answer,
+        source: 'ai'
+    };
+}
     if (!answer?.trim()) {
         throw new Error('AI returned an empty answer');
     }
@@ -168,7 +177,7 @@ export async function getRememberedReply(question: string) {
                 normalisedQuestion: normalised,
                 answer,
                 department: 'recovery',
-                worldVersion: 1,
+                worldVersion: WORLD_VERSION,
                 approved: false,
                 createdAt: new Date()
             }
