@@ -13,6 +13,7 @@
   import DesktopIcon from "./DesktopIcon.svelte";
   import Taskbar from "./Taskbar.svelte";
   import AppWindow from "./AppWindow.svelte";
+  import Mail from "../comms/Mail.svelte";
   let { userNumber, onSignOut }: { userNumber: string; onSignOut: () => void } =
     $props();
 
@@ -67,7 +68,7 @@
   }
 
   function handleKey(event: KeyboardEvent) {
-    if (event.key === "Escape" && activeApp !== null) closeApp();
+    if (event.key === "Escape" && !event.defaultPrevented && activeApp !== null) closeApp();
   }
 
   onMount(() => () => {
@@ -106,7 +107,11 @@
       title={apps.find((app) => app.id === activeApp)?.name ?? activeApp}
       onClose={closeApp}
     >
-      <p>Application is open</p>
+      {#if activeApp === 'mail'}
+        <Mail />
+      {:else}
+        <p>Application is open</p>
+      {/if}
     </AppWindow>
     </div>
   {/if}

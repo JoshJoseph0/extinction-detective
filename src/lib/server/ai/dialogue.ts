@@ -1,5 +1,5 @@
 import { ai } from './client';
-import { getWorldKnowledge } from './knowledge';
+import { getWorldKnowledge } from '../intelligence/knowledge';
 export async function generateReply(question: string) {
     const knowledge = await getWorldKnowledge();
     const response = await ai.chat.completions.create({

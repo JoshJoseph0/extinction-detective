@@ -1,4 +1,4 @@
-import { ai } from './client';
+import { ai } from '../ai/client';
 //this sets the embedding model to be used for creating embeddings, chat gpt said to use tghis one as free and good
 export const EMBEDDING_MODEL =
     'nvidia/nemotron-3.5-embed-1b:free';
