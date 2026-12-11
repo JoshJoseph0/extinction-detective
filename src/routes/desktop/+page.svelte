@@ -5,10 +5,6 @@
   import { goto } from "$app/navigation";
 
   async function logout() {
-    if (data.developmentPreview) {
-      await goto("/login");
-      return;
-    }
     const { error } = await authClient.signOut();
 
     if (error) throw new Error("Sign out failed");
